@@ -11,3 +11,7 @@ Aucune fonctionnalité validée en jeu. [Idées](IDEAS.md) et [améliorations](I
 ## BattlePass — autorisé, en développement
 
 Code du moteur, du catalogue, des écrans et de l’intégration Forge en cours de validation. Contrôles métier et ressources exécutés hors jeu. Compilation complète, contrôles de compatibilité et fidélité visuelle restent ouverts. Voir [les écarts](BATTLEPASS.md).
+
+## Mise à jour après compilation
+
+Compilation, détection du village et essai solo de l’onglet et du BattlePass vérifiés. Les autres critères du [guide](BATTLEPASS.md), le serveur dédié et la validation visuelle exhaustive restent ouverts.

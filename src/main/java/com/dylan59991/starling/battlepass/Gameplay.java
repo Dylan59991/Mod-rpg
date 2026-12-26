@@ -254,7 +254,7 @@ public final class Gameplay {
           .getBiome(sp.blockPosition())
           .unwrapKey()
           .ifPresent(b -> signal(sp, "visit", b.location().getPath(), 1));
-      var registry = sp.registryAccess().registryOrThrow(Registries.STRUCTURE);
+      var registry = sp.serverLevel().registryAccess().registryOrThrow(Registries.STRUCTURE);
       for (var s :
           sp.serverLevel().structureManager().getAllStructuresAt(sp.blockPosition()).keySet())
         signal(sp, "structure", registry.getKey(s).getPath(), 1);

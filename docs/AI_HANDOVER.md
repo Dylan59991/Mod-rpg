@@ -26,3 +26,13 @@ Base GitHub 6c80142. Travail destiné à la branche feature/battlepass. Aucun fi
 Tests hors Minecraft avec Java 17.0.18 et Gson 2.10 de Gradle. Assertions réussies pour les quatre modes d’XP, 350 niveaux, les missions et les 1 500 séquences distinctes, les achats, les rejets, la relecture JSON, les bonus, les événements, les nœuds, les collections, les lots et la récupération groupée (672 envois sans doublon à la seconde demande du scénario testé). Le contrôle Python des fichiers JSON, modèles, PNG, butins, blockstates et clés FR/EN réussit. Analyse de syntaxe Java réussie. Aucun contrôle de types Forge.
 
 Gradle 8.8 échoue avant compilation avec HTTP 403 pour les métadonnées ForgeGradle sur maven.minecraftforge.net, y compris hors bac à sable. Aucun test Gradle exécuté. Aucun JAR, client, serveur ou capture réelle. Reprendre par l’accès réseau, les contrôles du guide et ses écarts. Aucun accord pour modifier les classes ou ressources historiques ni pour intégrer les idées supplémentaires. Recueillir la fin manquante de la section 14.
+
+## Dernière intervention — correction autorisée du registre de structures
+
+Accord du propriétaire pour corriger Gameplay.java. Le serveur lit désormais le registre depuis sp.serverLevel().registryAccess(). Une seule ligne Java modifiée. Documentation actualisée dans BATTLEPASS, ARCHITECTURE, PROJECT_CONTEXT, ROADMAP, VISUAL_REFERENCE, AI_HANDOVER, IDEAS, IMPROVEMENTS et CHANGELOG. Neuf [captures F2](VISUAL_REFERENCE.md) créées, sans modification de ressource existante.
+
+Le réseau de cette session a permis le téléchargement. Gradle 8.8 et Temurin 17.0.18 ont compilé et réobfusqué build/libs/starling-0.1.0.jar. Sept avertissements de dépréciation, aucune erreur. Aucun test automatiquement découvert par Gradle. Les assertions autonomes et le contrôle de ressources ont réussi.
+
+Lancer le client depuis le terminal du bureau graphique avec l’environnement Java 17 actif. Le terminal sans affichage échouait à initialiser GLFW. En solo, le déplacement de Dev vers le village trouvé par /locate structure minecraft:village_plains a enregistré village_plains dans les structures du compte. La sauvegarde data/starling_battlepass.dat contient 40 missions, 12 650 XP, 12 opérations de récupération, 12 objets découverts et 120 StarTokens. Le niveau et le solde ont persisté après sortie et réouverture du monde. Les tests utilisent les classes de développement de runClient, pas une installation séparée du JAR.
+
+Serveur dédié arrêté à l’EULA, non acceptée pour le propriétaire. Pas de validation multijoueur, audio OpenAL indisponible et service d’authentification inaccessible. Conserver les limites du guide BattlePass. Tout changement de code supplémentaire reste soumis à accord.

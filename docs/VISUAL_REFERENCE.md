@@ -27,3 +27,15 @@ Le propriétaire a fourni les trois visuels de référence dans le chat. Les ori
 - [Bannière](../src/main/resources/assets/starling/textures/gui/battlepass.png) — illustration générée sans texte.
 
 Aucune de ces images ne provient de Minecraft. Vérifier les proportions et la lisibilité à chaque échelle, tous les états des parcours et les menus de gestion. Consulter le [protocole](BATTLEPASS.md).
+
+## Vérification en solo après correction du registre
+
+Captures F2 réelles, sans retouche, Forge 47.4.0, Minecraft 1.20.1 en français, échelle 2. Elles complètent les aperçus précédents. Monde créatif de test avec le compte local Dev.
+
+- [Survol de l’étoile](screenshots/creative-tab/starling-survol.png) et [onglet Starling ouvert](screenshots/creative-tab/starling-ouvert.png) sur la page 2 de l’inventaire.
+- [Catalogue Starling BattlePass](screenshots/creative-tab/battlepass.png) et [fin du catalogue](screenshots/creative-tab/battlepass-fin.png) avec l’infobulle du Cœur de Saison, objet 50/50.
+- [Parcours au niveau 0](screenshots/interfaces/battlepass-depart.png) et [missions actives](screenshots/interfaces/battlepass-missions.png).
+- [Administration](screenshots/interfaces/battlepass-admin.png) après attribution de 12 650 XP au compte de test.
+- [Niveau 12 après récupération](screenshots/interfaces/battlepass-niveau-12.png) puis [après reconnexion](screenshots/interfaces/battlepass-reconnexion.png). Les cases 11 et 12 restent cochées et le solde reste de 120 StarTokens.
+
+L’affichage français conserve quelques identifiants techniques dans les missions. Le bonus total et le bonus individuel affichent tous deux +25 % pour le seul bonus actif. Pas de validation exhaustive des résolutions, des autres langues, des sons ou des armures portées.

@@ -1,6 +1,6 @@
 # BattlePass — version de développement
 
-Le code Forge n’a pas encore été compilé. Les contrôles hors jeu sont détaillés dans [la transmission](AI_HANDOVER.md). Utiliser un monde de test neuf avant tout déploiement. La demande reçue s’interrompt à la section 14 après « Une p ».
+Le code Forge a compilé et un parcours solo a été vérifié. Les résultats et les limites sont détaillés dans [la transmission](AI_HANDOVER.md). Utiliser un monde de test neuf avant tout déploiement. La demande reçue s’interrompt à la section 14 après « Une p ».
 
 ## Commandes et parcours
 
@@ -64,4 +64,4 @@ Les autres types sont xp (vanilla), boost (value est le pourcentage, amount la d
 
 Avec Java 17 et le JAR Gson 2.10 déjà distribué par Gradle, exécuter `GSON_JAR=/chemin/gson-2.10.jar tools/check-battlepass.sh` puis `python3 tools/check-battlepass-assets.py`. Le premier lance explicitement les assertions de PassTest, indépendamment de la découverte de tests Gradle. Le second contrôle le catalogue, les clés, les fichiers de modèles et de butin et les dimensions PNG.
 
-Après ouverture du réseau Forge, lancer `./gradlew build test`, `./gradlew runClient` et le serveur dédié après acceptation de l’EULA par le propriétaire. Tester les deux onglets créatifs, les langues, les échelles, deux clients avec différents droits et les commandes ci-dessus. Comparer les soldes et les objets avant et après sauvegarde. Capturer F2 dans docs/screenshots/interfaces/ uniquement après vérification réelle.
+Pour reproduire la vérification, lancer `./gradlew build test`, `./gradlew runClient` et le serveur dédié après acceptation de l’EULA par le propriétaire. Tester les deux onglets créatifs, les langues, les échelles, deux clients avec différents droits et les commandes ci-dessus. Comparer les soldes et les objets avant et après sauvegarde. Capturer F2 dans docs/screenshots/interfaces/ uniquement après vérification réelle.

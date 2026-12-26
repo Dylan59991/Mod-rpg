@@ -19,3 +19,7 @@ Aucun registre d’objet ou de bloc, événement par tick, import client, paquet
 - Gameplay écoute les événements serveur et les commandes. Échantillonnage de l’inventaire, des ensembles et du déplacement toutes les 40 ticks. Missions développe les modèles JSON et gère les rotations. Rules définit les paramètres et les lots. Account gère un portefeuille par UUID, une file et un état par saison.
 - BattleData sérialise chaque compte en JSON UTF-8 dans des tableaux d’octets NBT avec SavedData. Un seul stockage par monde via l’Overworld. Voir [configuration et limites](BATTLEPASS.md).
 - Packets utilise SimpleChannel starling:battlepass en protocole 1. Actions de 180 caractères maximum traitées sur le fil serveur avec émetteur de la connexion. Le serveur vérifie permissions, prix, parcours, conditions et historique. La vue est bornée à 100 000 caractères. Les entrées administratives sont filtrées côté serveur. PassScreen et ClientEvents ne servent qu’au rendu et à l’interaction.
+
+### Registre des structures en 1.20.1
+
+Gameplay utilise le ServerLevel du joueur pour le registre des structures et le gestionnaire qui les dénombre lors du changement de chunk. ServerPlayer n’expose pas directement registryAccess() sur cette version.

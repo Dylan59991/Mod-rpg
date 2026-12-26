@@ -49,3 +49,28 @@ Propositions non autorisées. Difficulté et priorité sont des estimations rela
 | 38 | Ambassade des biomes | Organiser des échanges entre communautés | Haute | Basse |
 | 39 | Rénovation d’un moulin | Déverrouiller un atelier collectif | Haute | Moyenne |
 | 40 | Messager clandestin | Livrer un pli sans être repéré | Haute | Moyenne |
+
+## Série 3 — propositions sans autorisation
+
+| N° | Idée | Intérêt | Difficulté | Priorité |
+|---|---|---|---|---|
+| 41 | Carnet d’architecte | Relever des motifs dans différentes structures | Moyenne | Haute |
+| 42 | Sentiers de pèlerinage | Relier plusieurs sanctuaires sans téléportation | Moyenne | Haute |
+| 43 | Caveaux de famille | Retracer une lignée à travers des reliques | Haute | Basse |
+| 44 | Puits des souhaits | Échanger un don contre un indice local | Faible | Moyenne |
+| 45 | École des mineurs | Apprendre à identifier les filons par profondeur | Faible | Haute |
+| 46 | Portes jumelles | Coordonner deux équipes à distance | Haute | Moyenne |
+| 47 | Serre engloutie | Cultiver sous contrainte d’oxygène | Moyenne | Basse |
+| 48 | Concours de pêche nocturne | Donner un objectif collectif de nuit | Moyenne | Moyenne |
+| 49 | Messagerie des corbeaux | Acheminer des nouvelles entre bases | Haute | Basse |
+| 50 | Vigie des tempêtes | Observer la météo depuis les tours | Moyenne | Basse |
+| 51 | Cristaux de profondeur | Explorer différentes couches de grottes | Faible | Haute |
+| 52 | Atelier de vitraux | Composer des scènes décoratives à collectionner | Haute | Basse |
+| 53 | Épreuve du bouclier | Sauver un allié en interceptant des tirs | Moyenne | Moyenne |
+| 54 | Piste des contrebandiers | Suivre les traces d’un convoi disparu | Moyenne | Haute |
+| 55 | Salle des miroirs | Résoudre un défi de symétrie spatiale | Haute | Basse |
+| 56 | Pépinière villageoise | Reboiser les environs d’un village | Faible | Moyenne |
+| 57 | Épaves aériennes | Renouveler les parcours en élytres | Haute | Basse |
+| 58 | Expédition géologique | Collecter les variantes de roche locales | Faible | Moyenne |
+| 59 | Rituel du silence | Traverser une ruine sans vibration | Moyenne | Haute |
+| 60 | Archives des profondeurs | Déchiffrer des inscriptions sous-marines | Moyenne | Moyenne |

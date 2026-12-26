@@ -49,3 +49,28 @@ Aucune proposition autorisée ou implémentée. Priorités indicatives, à réex
 | Visuel 3 | Taille de texte indépendante | Améliorer la lecture sur petit écran | Moyenne | Haute |
 | Visuel 4 | Aperçu des teintures en situation | Comparer les palettes portées | Haute | Basse |
 | Visuel 5 | Retour sonore différencié | Distinguer une validation d’un refus | Faible | Moyenne |
+
+## Série 3 — détection des structures, sans autorisation
+
+| Groupe | Proposition | Intérêt | Difficulté | Priorité |
+|---|---|---|---|---|
+| Fonction 1 | Historique des lieux visités | Retrouver les étapes d’une exploration | Moyenne | Haute |
+| Fonction 2 | Objectif de première visite | Distinguer découverte et retour | Faible | Haute |
+| Fonction 3 | Filtre par dimension | Lire les objectifs locaux | Faible | Moyenne |
+| Fonction 4 | Décompte de variantes | Encourager la diversité des visites | Moyenne | Moyenne |
+| Fonction 5 | Indices de biome | Guider sans révéler de coordonnées | Moyenne | Moyenne |
+| Technique 1 | Inclure la dimension dans le suivi des chunks | Détecter un changement à coordonnées égales | Faible | Haute |
+| Technique 2 | Contrôle d’entrée à l’intérieur d’un chunk | Détecter les petites structures | Moyenne | Haute |
+| Technique 3 | Test Forge sur une structure connue | Détecter une régression de registre | Moyenne | Haute |
+| Technique 4 | Identifiants avec espace de noms | Éviter les collisions entre mods | Moyenne | Haute |
+| Technique 5 | Mesure des requêtes de structure | Quantifier leur coût serveur | Faible | Moyenne |
+| Extension 1 | Objectifs par groupe de structures | Accepter plusieurs destinations | Moyenne | Haute |
+| Extension 2 | Parcours interdimensionnel | Combiner plusieurs mondes | Moyenne | Moyenne |
+| Extension 3 | Visites synchronisées | Encourager l’exploration en groupe | Haute | Basse |
+| Extension 4 | Objectif de salle spécifique | Explorer en détail un monument | Haute | Moyenne |
+| Extension 5 | Série de visites sans mort | Offrir un défi de survie | Moyenne | Basse |
+| Visuel 1 | Icône de structure découverte | Identifier le lieu d’un coup d’œil | Faible | Moyenne |
+| Visuel 2 | Mention du biome en infobulle | Situer les découvertes | Faible | Moyenne |
+| Visuel 3 | État explicite de lieu inconnu | Préserver le mystère du Pass secret | Faible | Haute |
+| Visuel 4 | Code visuel par dimension | Distinguer les mondes | Faible | Moyenne |
+| Visuel 5 | Vue compacte du carnet | Améliorer la lisibilité à petite échelle | Moyenne | Moyenne |

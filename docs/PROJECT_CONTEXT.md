@@ -13,3 +13,7 @@ Le dépôt et les références distantes étaient vides. Aucun package, identifi
 ## Mission suivante — BattlePass
 
 Le propriétaire a autorisé le développement du BattlePass, des 50 objets et des interfaces joueur et administrateur en fournissant trois références graphiques. Cette décision étend le périmètre initial limité à l’onglet. Le socle, le Mod ID et l’onglet original restent inchangés. Le [guide BattlePass](BATTLEPASS.md) distingue les choix d’implémentation et les points non validés.
+
+## Correction approuvée du registre
+
+Le propriétaire a autorisé la correction de Gameplay.java pour accéder au registre via le monde du joueur. Compilation Forge et essai solo réalisés, sans changement de version. Les résultats détaillés sont dans [la transmission](AI_HANDOVER.md).
