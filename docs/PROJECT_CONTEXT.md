@@ -1,0 +1,11 @@
+# Starling RPG
+
+Mod Minecraft destiné au client et au serveur dédié. Le propriétaire autorise séparément chaque système. La progression, le combat, l’exploration, l’artisanat, l’équipement, la magie, les quêtes et les donjons sont des objectifs à long terme.
+
+## Décisions du propriétaire
+
+Minecraft 1.20.1, Forge 47.x, Java 17, Gradle et ForgeGradle, Git et GitHub. Pas de dépendance supplémentaire sans autorisation. Protéger la base et son identité visuelle selon [AGENTS](../AGENTS.md). Première mission limitée à un onglet créatif traduit Starling, chemin de registre starling, icône vanilla provisoire. Aucun contenu RPG autorisé à ce stade.
+
+## Choix initiaux de mise en œuvre
+
+Le dépôt et les références distantes étaient vides. Aucun package, identifiant, visuel ou système antérieur à récupérer. Mod ID `starling`, package `com.dylan59991.starling`, Forge 47.4.0, Gradle 8.8 et plage ForgeGradle du MDK 47.4. Version de travail 0.1.0, droits réservés par défaut. Seul l’onglet est codé, validation en attente. Consulter [la transmission](AI_HANDOVER.md) avant reprise.
