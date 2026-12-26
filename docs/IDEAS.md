@@ -24,3 +24,28 @@ Propositions non autorisées. Difficulté et priorité sont des estimations rela
 | 18 | Donjon à marée | Ouvrir des chemins alternatifs selon le niveau d’eau | Haute | Basse |
 | 19 | Héritage d’apprenti | Associer un novice et un vétéran pour progresser ensemble | Haute | Moyenne |
 | 20 | Tableau des sauvetages | Favoriser l’entraide par des appels de secours volontaires | Moyenne | Moyenne |
+
+## Série 2 — propositions non autorisées
+
+| N° | Idée | Intérêt | Difficulté | Priorité |
+|---|---|---|---|---|
+| 21 | Phare de guilde | Rallumer ensemble une route sûre | Moyenne | Haute |
+| 22 | Herbier de poche | Documenter les plantes par climat | Faible | Moyenne |
+| 23 | Expédition sans boussole | Apprendre à suivre les repères naturels | Moyenne | Moyenne |
+| 24 | Légendes des auberges | Obtenir des indices différents par village | Moyenne | Haute |
+| 25 | École des écuyers | Apprendre le combat monté par étapes | Haute | Basse |
+| 26 | Reconstitution de fossiles | Exposer une créature à partir de fouilles | Haute | Moyenne |
+| 27 | Balises de détresse marines | Récupérer la cargaison de naufragés | Moyenne | Moyenne |
+| 28 | Insignes de pacifiste | Récompenser le contournement des ennemis | Moyenne | Haute |
+| 29 | Tournoi de cuisine | Valoriser les ingrédients locaux | Moyenne | Basse |
+| 30 | Atlas des ruines restaurées | Garder la mémoire des projets de construction | Haute | Moyenne |
+| 31 | Duels d’énigmes | Défier un personnage sans équipement | Moyenne | Basse |
+| 32 | Jardin des trophées | Montrer les succès de plusieurs saisons | Haute | Moyenne |
+| 33 | Maître des relais | Organiser une course en équipes | Haute | Moyenne |
+| 34 | Fresques à déchiffrer | Déduire une histoire par exploration | Moyenne | Haute |
+| 35 | Veille des remparts | Défendre une porte pendant une nuit | Moyenne | Haute |
+| 36 | Sceaux de météo | Amener à jouer sous différentes conditions | Faible | Basse |
+| 37 | Encre de cartographe | Annoter les trouvailles de groupe | Haute | Moyenne |
+| 38 | Ambassade des biomes | Organiser des échanges entre communautés | Haute | Basse |
+| 39 | Rénovation d’un moulin | Déverrouiller un atelier collectif | Haute | Moyenne |
+| 40 | Messager clandestin | Livrer un pli sans être repéré | Haute | Moyenne |

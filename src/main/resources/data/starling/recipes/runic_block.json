@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "starling:draconic_ingot"
+    }
+  },
+  "result": {
+    "item": "starling:runic_block"
+  }
+}

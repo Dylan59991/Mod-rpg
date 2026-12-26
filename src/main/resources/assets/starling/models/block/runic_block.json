@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "starling:block/runic_block",
+    "top": "starling:block/runic_block_top",
+    "bottom": "starling:block/runic_block_bottom"
+  }
+}

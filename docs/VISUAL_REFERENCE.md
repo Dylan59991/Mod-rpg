@@ -16,3 +16,14 @@ Aucune référence antérieure, capture réelle, interface personnalisée ni tex
 Pour chaque système, montrer dans le chat des captures réelles légendées de l’ensemble, des détails, du contexte en jeu, des états et interactions importants. Adapter le nombre au système. Ajouter avant/après pour les modifications autorisées. Respecter exactement tailles, positions, couleurs, textures, icônes, modèles et comportement. Archiver et publier les originaux avec le changement, en conservant l’historique.
 
 Créer seulement les répertoires nécessaires dans screenshots/ parmi creative-tab, interfaces, items, blocks, weapons, armors, skills, magic, quests, dungeons, bosses et hud. En l’absence de jeu, expliquer le blocage, présenter les textures disponibles, fournir si possible un aperçu fidèle explicitement non testé dans previews/ et expliquer comment vérifier en jeu. Ne jamais fabriquer une capture ni conclure à une validation visuelle. Utiliser des liens si affichage impossible. Pour un système technique, fournir un schéma si utile.
+
+## BattlePass — aperçus hors jeu
+
+Le propriétaire a fourni les trois visuels de référence dans le chat. Les originaux ne sont pas disponibles sous forme de fichiers dans le dépôt. L’en-tête est une nouvelle illustration générée de château et de dragon. Les textes et les commandes sont séparés. Les cadres, glyphes, silhouettes, effets lumineux, bannières, polices et illustrations des offres sont simplifiés. Le panneau d’administration privilégie une liste de joueurs et des actions directes.
+
+- [Récompenses](previews/battlepass/rewards.png) — composition illustrative hors jeu avec les objets du dépôt, un compte de test au niveau 12 et les trois parcours publics.
+- [Administration](previews/battlepass/admin.png) — composition hors jeu des commandes avec un compte fictif.
+- [Catalogue](previews/battlepass/items.png) — planche des PNG dans l’ordre de la référence. Les blocs présentent la face latérale.
+- [Bannière](../src/main/resources/assets/starling/textures/gui/battlepass.png) — illustration générée sans texte.
+
+Aucune de ces images ne provient de Minecraft. Vérifier les proportions et la lisibilité à chaque échelle, tous les états des parcours et les menus de gestion. Consulter le [protocole](BATTLEPASS.md).

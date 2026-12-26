@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "starling:block/ethereal_block",
+    "top": "starling:block/ethereal_block_top",
+    "bottom": "starling:block/ethereal_block_bottom"
+  }
+}

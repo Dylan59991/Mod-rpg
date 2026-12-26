@@ -1,0 +1,236 @@
+[
+  {
+    "category": "combat",
+    "action": "kill",
+    "targets": [
+      "zombie",
+      "skeleton",
+      "spider",
+      "creeper",
+      "husk",
+      "drowned",
+      "slime",
+      "enderman",
+      "witch",
+      "stray",
+      "pillager",
+      "vindicator",
+      "blaze",
+      "magma_cube",
+      "piglin",
+      "zombified_piglin",
+      "phantom",
+      "cave_spider",
+      "guardian",
+      "ghast"
+    ]
+  },
+  {
+    "category": "mining",
+    "action": "mine",
+    "targets": [
+      "stone",
+      "deepslate",
+      "coal_ore",
+      "iron_ore",
+      "gold_ore",
+      "copper_ore",
+      "redstone_ore",
+      "diamond_ore",
+      "nether_quartz_ore",
+      "netherrack",
+      "sandstone",
+      "granite",
+      "andesite",
+      "diorite",
+      "gravel"
+    ]
+  },
+  {
+    "category": "farming",
+    "action": "harvest",
+    "targets": [
+      "wheat",
+      "potatoes",
+      "carrots",
+      "beetroots",
+      "nether_wart",
+      "pumpkin",
+      "melon",
+      "sugar_cane",
+      "cactus",
+      "bamboo"
+    ]
+  },
+  {
+    "category": "craft",
+    "action": "craft",
+    "targets": [
+      "crafting_table",
+      "torch",
+      "furnace",
+      "chest",
+      "stone_pickaxe",
+      "wooden_sword",
+      "iron_sword",
+      "bow",
+      "shield",
+      "bucket",
+      "bread",
+      "paper",
+      "book",
+      "oak_planks",
+      "barrel"
+    ]
+  },
+  {
+    "category": "exploration",
+    "action": "visit",
+    "targets": [
+      "plains",
+      "forest",
+      "taiga",
+      "desert",
+      "jungle",
+      "swamp",
+      "savanna",
+      "ocean",
+      "river",
+      "beach",
+      "meadow",
+      "birch_forest",
+      "dark_forest",
+      "snowy_plains",
+      "badlands"
+    ]
+  },
+  {
+    "category": "building",
+    "action": "place",
+    "targets": [
+      "oak_planks",
+      "spruce_planks",
+      "bricks",
+      "cobblestone",
+      "glass",
+      "torch",
+      "oak_log",
+      "ladder",
+      "stone_bricks",
+      "lantern"
+    ]
+  },
+  {
+    "category": "fishing",
+    "action": "fish",
+    "targets": [
+      "cod",
+      "salmon",
+      "pufferfish",
+      "tropical_fish",
+      "bowl",
+      "leather",
+      "stick",
+      "tripwire_hook"
+    ]
+  },
+  {
+    "category": "alchemy",
+    "action": "drink",
+    "targets": [
+      "water",
+      "awkward",
+      "mundane",
+      "thick",
+      "swiftness",
+      "strength",
+      "night_vision",
+      "fire_resistance"
+    ]
+  },
+  {
+    "category": "enchant",
+    "action": "enchanted",
+    "targets": [
+      "iron_pickaxe",
+      "iron_sword",
+      "diamond_sword",
+      "diamond_pickaxe",
+      "bow",
+      "fishing_rod",
+      "enchanted_book"
+    ]
+  },
+  {
+    "category": "dungeon",
+    "action": "raid",
+    "targets": [
+      "zombie",
+      "skeleton",
+      "spider",
+      "cave_spider",
+      "blaze",
+      "wither_skeleton",
+      "silverfish",
+      "drowned",
+      "guardian",
+      "pillager"
+    ]
+  },
+  {
+    "category": "boss",
+    "action": "kill",
+    "targets": [
+      "wither",
+      "ender_dragon",
+      "elder_guardian",
+      "evoker",
+      "ravager",
+      "warden",
+      "piglin_brute"
+    ]
+  },
+  {
+    "category": "quest",
+    "action": "craft",
+    "targets": [
+      "compass",
+      "clock",
+      "iron_pickaxe",
+      "bookshelf",
+      "golden_apple",
+      "cartography_table",
+      "lectern",
+      "flower_pot",
+      "crossbow",
+      "spyglass"
+    ]
+  },
+  {
+    "category": "collection",
+    "action": "collect",
+    "targets": [
+      "amethyst_shard",
+      "iron_ingot",
+      "emerald",
+      "diamond",
+      "bone",
+      "ender_pearl",
+      "blaze_rod",
+      "leather"
+    ]
+  },
+  {
+    "category": "trade",
+    "action": "trade",
+    "targets": [
+      "emerald",
+      "bread",
+      "arrow",
+      "redstone",
+      "bookshelf",
+      "glass",
+      "cooked_beef"
+    ]
+  }
+]

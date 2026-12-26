@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "starling:runic_gem"
+    },
+    {
+      "item": "starling:eternal_crystal"
+    },
+    {
+      "item": "starling:seasonal_fragment"
+    },
+    {
+      "item": "starling:draconic_essence"
+    },
+    {
+      "item": "starling:star_shard"
+    }
+  ],
+  "result": {
+    "item": "starling:seasonal_heart"
+  }
+}

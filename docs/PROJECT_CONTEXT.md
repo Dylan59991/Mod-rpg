@@ -9,3 +9,7 @@ Minecraft 1.20.1, Forge 47.x, Java 17, Gradle et ForgeGradle, Git et GitHub. Pas
 ## Choix initiaux de mise en œuvre
 
 Le dépôt et les références distantes étaient vides. Aucun package, identifiant, visuel ou système antérieur à récupérer. Mod ID `starling`, package `com.dylan59991.starling`, Forge 47.4.0, Gradle 8.8 et plage ForgeGradle du MDK 47.4. Version de travail 0.1.0, droits réservés par défaut. Seul l’onglet est codé, validation en attente. Consulter [la transmission](AI_HANDOVER.md) avant reprise.
+
+## Mission suivante — BattlePass
+
+Le propriétaire a autorisé le développement du BattlePass, des 50 objets et des interfaces joueur et administrateur en fournissant trois références graphiques. Cette décision étend le périmètre initial limité à l’onglet. Le socle, le Mod ID et l’onglet original restent inchangés. Le [guide BattlePass](BATTLEPASS.md) distingue les choix d’implémentation et les points non validés.

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "starling:seasonal_block",
+    "starling:runic_block",
+    "starling:draconic_block",
+    "starling:ethereal_block",
+    "starling:seasonal_ore",
+    "starling:eternal_ore",
+    "starling:battlepass_chest",
+    "starling:legendary_battlepass_chest"
+  ]
+}

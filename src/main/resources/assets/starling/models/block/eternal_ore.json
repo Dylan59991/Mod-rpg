@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "starling:block/eternal_ore",
+    "top": "starling:block/eternal_ore_top",
+    "bottom": "starling:block/eternal_ore_bottom"
+  }
+}

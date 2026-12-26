@@ -6,3 +6,9 @@
 - Ajout du registre différé de l’onglet Starling, des traductions française et anglaise, de l’icône et de l’entrée temporaires vanilla.
 - Ajout des instructions permanentes, de la documentation de reprise, des propositions et du schéma de vérification.
 - Compilation bloquée à la résolution de ForgeGradle. Aucune validation en jeu.
+
+## BattlePass — travail non publié en version jouable
+
+- Ajout des classes métier, de l’intégration Forge, des écrans, du catalogue BattlePass et de ressources originales.
+- Ajout des contrôles autonomes, des aperçus et de la documentation. Aucune modification du code initial.
+- Compilation du mod bloquée pendant la résolution de ForgeGradle. Validation Minecraft en attente.

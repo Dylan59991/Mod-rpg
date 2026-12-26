@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "starling:block/seasonal_ore",
+    "top": "starling:block/seasonal_ore_top",
+    "bottom": "starling:block/seasonal_ore_bottom"
+  }
+}
