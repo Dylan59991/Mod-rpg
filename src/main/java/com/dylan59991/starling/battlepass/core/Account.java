@@ -149,7 +149,31 @@ public final class Account {
   public void claim(Rules r, Track track, int level, int choice, long now) {
     var p = progress(r, now);
     require(level > 0 && level <= p.level(r) && p.owns(r, track), "locked");
-    grant(p, r, track + ":" + level, r.prizes(track, level), choice, now);
+    String key = track + ":" + level;
+    var list = r.prizes(track, level);
+    List<Prize> remaining = new ArrayList<>();
+    for (int i = 0; i < list.size(); i++)
+      if (!p.history.containsKey(key + "#" + i)) remaining.add(list.get(i));
+    grant(p, r, key, remaining, choice, now);
+  }
+
+  public static int mask(Progress p, Track t, int n) {
+    String key = t + ":" + n;
+    if (p.history.containsKey(key)) return 1023;
+    int mask = 0;
+    for (int i = 0; i < 10; i++) if (p.history.containsKey(key + "#" + i)) mask |= 1 << i;
+    return mask;
+  }
+
+  public void claimOne(Rules r, Track t, int n, int index, int choice, long now) {
+    var p = progress(r, now);
+    require(n > 0 && n <= p.level(r) && p.owns(r, t), "locked");
+    var list = r.prizes(t, n);
+    String key = t + ":" + n;
+    require(index >= 0 && index < list.size() && !p.history.containsKey(key), "claimed");
+    grant(p, r, key + "#" + index, List.of(list.get(index)), choice, now);
+    int full = (1 << list.size()) - 1;
+    if ((mask(p, t, n) & full) == full) p.history.put(key, now);
   }
 
   public void all(Rules r, long now) {
@@ -158,9 +182,14 @@ public final class Account {
     for (Track track : Track.values())
       if (p.owns(r, track))
         for (int n = 1; n <= max; n++) {
-          if (p.history.containsKey(track + ":" + n)
-              || r.prizes(track, n).stream().anyMatch(a -> a.kind().equals("choice"))) continue;
-          grant(p, r, track + ":" + n, r.prizes(track, n), -1, now);
+          if (p.history.containsKey(track + ":" + n)) continue;
+          var prizes = r.prizes(track, n);
+          boolean needsChoice = false;
+          for (int i = 0; i < prizes.size(); i++)
+            if (prizes.get(i).kind().equals("choice")
+                && !p.history.containsKey(track + ":" + n + "#" + i)) needsChoice = true;
+          if (needsChoice) continue;
+          claim(r, track, n, -1, now);
         }
   }
 

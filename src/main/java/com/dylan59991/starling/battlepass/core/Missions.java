@@ -41,6 +41,27 @@ public final class Missions {
                 "duplicate");
           }
     }
+    for (String name :
+        "creature zone secret forge mini boss invasion wave purify relic reputation riddle hard collection oblivion"
+            .split(" ")) {
+      int rank =
+          switch (name) {
+            case "hard", "oblivion" -> 4;
+            case "boss", "mini", "invasion" -> 3;
+            case "zone", "purify", "reputation" -> 0;
+            default -> 2;
+          };
+      String id = "citadel_" + name;
+      tasks.put(
+          id,
+          new Task(
+              id,
+              "citadel",
+              rank,
+              16 >> rank,
+              List.of(
+                  new Goal("citadel", name, name.equals("creature") ? 3 : 1, 150 * (1 + rank)))));
+    }
     return Collections.unmodifiableMap(tasks);
   }
 
@@ -104,6 +125,7 @@ public final class Missions {
             && !r.disabled.contains(t.id)
             && (!avoid.contains(t.id) || r.shared)
             && !used.contains(subject(t))
+            && (i != 2 || !t.category.equals("citadel"))
             && (i != 0 || t.rank <= 2)
             && (!t.category.equals("boss") || i > 0)) {
           pools.computeIfAbsent(t.category, k -> new ArrayDeque<>()).add(t);

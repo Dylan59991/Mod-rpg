@@ -25,5 +25,6 @@ public final class View {
   public int[] colors, rarities;
   public int page;
 
-  public record Cell(String track, int level, boolean claimed, List<Rules.Prize> prizes) {}
+  public record Cell(
+      String track, int level, boolean claimed, int mask, List<Rules.Prize> prizes) {}
 }

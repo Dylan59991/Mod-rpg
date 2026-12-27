@@ -19,3 +19,9 @@ Compilation, détection du village et essai solo de l’onglet et du BattlePass 
 ## Interface illustrée — réalisation en cours de validation
 
 La présentation joueur, le panneau administrateur et le catalogue interactif ont été intégrés. Les nouvelles icônes et les illustrations restent à comparer avec les attentes du propriétaire. La validation multijoueur et les contrôles de toutes les langues et résolutions demeurent ouverts. Les fonctions absentes du serveur restent recensées dans le [guide](BATTLEPASS.md).
+
+## Citadelle du Néant
+
+- Développé et contrôlé en partie en solo, dimension, zones, secrets, résidents, collection, événements, équipements, HUD, progression et lots individuels. [État par phase](../TEST_REPORT.md).
+- À valider, parcours sans privilèges, installation du JAR, serveur dédié, concurrence et reprise après interruption, performances à huit, fidélité des modèles et du terrain.
+- [20 pistes](../FUTURE_FEATURES.md) et [20 améliorations](../SYSTEM_IMPROVEMENTS.md) consignées pour décision, aucune autorisation implicite.

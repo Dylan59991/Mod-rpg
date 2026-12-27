@@ -35,6 +35,9 @@ public final class PassScreen extends Screen {
 
   private final List<Hit> hits = new ArrayList<>();
   private View v;
+  private View.Cell detail;
+  private int lotFilter;
+  private long collectedAt;
   private ResourceLocation seasonTexture;
   private GuiGraphics g;
   private int collectionPage;
@@ -63,6 +66,15 @@ public final class PassScreen extends Screen {
   }
 
   private void update(View view) {
+    if (detail != null) {
+      var next =
+          view.cells.stream()
+              .filter(c -> c.level() == detail.level() && c.track().equals(detail.track()))
+              .findFirst()
+              .orElse(null);
+      if (next != null && next.mask() != detail.mask()) collectedAt = System.currentTimeMillis();
+      detail = next;
+    }
     v = view;
     seasonTexture = ResourceLocation.tryParse(view.texture);
     lastSync = System.currentTimeMillis();
@@ -315,11 +327,21 @@ public final class PassScreen extends Screen {
       prizeIcon(first, x + 28 - size / 2, y + 6, size);
       g.pose().pushPose();
       g.pose().translate(0, 0, 160);
+      title("" + c.prizes().size(), x + 9, y + 5, 9, 9, GOLD);
       title("×" + first.amount(), x + 30, y + row - 15, 13, 8, WHITE);
       if (c.claimed()) art("check", x + 39, y + row - 16, 13, 13);
       else if (!ready) art("lock", x + 40, y + 3, 10, 10);
       g.fill(x + 14, y + row - 5, x + 40, y + row - 4, 0xff000000 | v.colors[rarity(first)]);
-      if (region(x + 3, y + 1, 51, row - 2, "", ready ? () -> claim(c) : null))
+      if (region(
+          x + 3,
+          y + 1,
+          51,
+          row - 2,
+          "",
+          () -> {
+            detail = c;
+            lotFilter = 0;
+          }))
         hint = c.prizes().stream().map(this::describe).reduce((a, b) -> a + " • " + b).orElse("");
       g.pose().popPose();
     }
@@ -354,9 +376,87 @@ public final class PassScreen extends Screen {
           size);
   }
 
+  private void lot() {
+    hits.clear();
+    var c = detail;
+    boolean ready = v.active && v.owned.contains(c.track()) && v.level >= c.level() && !c.claimed();
+    g.pose().pushPose();
+    g.pose().translate(0, 0, 210);
+    g.fill(0, 0, 600, 338, 0xbd080313);
+    int footer = 82 + 34 * ((c.prizes().size() + 1) / 2) + 8;
+    panel(80, 40, 440, footer, GOLD, DARK);
+    title(
+        tr(c.track())
+            + "  •  "
+            + c.level()
+            + "     "
+            + Integer.bitCount(c.mask() & ((1 << c.prizes().size()) - 1))
+            + " / "
+            + c.prizes().size(),
+        98,
+        51,
+        170,
+        14,
+        GOLD);
+    button(277, 49, 172, 20, tr("lot" + lotFilter), PURPLE, () -> lotFilter = (lotFilter + 1) % 3);
+    button(463, 49, 40, 20, "X", GOLD, () -> detail = null);
+    int pos = 0;
+    for (int i = 0; i < c.prizes().size(); i++) {
+      int index = i;
+      var p = c.prizes().get(i);
+      boolean used = (c.mask() & (1 << i)) != 0;
+      if (lotFilter == 1 && !VOID_ITEMS.contains(p.value().replace("starling:", ""))
+          || lotFilter == 2 && used) continue;
+      int x = 95 + pos % 2 * 207, y = 78 + pos / 2 * 34;
+      pos++;
+      int color = 0xff000000 | v.colors[rarity(p)];
+      panel(x, y, 202, 31, color, used ? 0xff15271d : DARK);
+      if (p.kind().equals("item") && VOID_ITEMS.contains(p.value().replace("starling:", "")))
+        PassArt.image(
+            g,
+            ResourceLocation.tryParse(
+                "starling:textures/gui/void/i"
+                    + (VOID_ITEMS.indexOf(p.value().substring(9)) + 1)
+                    + ".png"),
+            x + 4,
+            y + 3,
+            24,
+            24);
+      else prizeIcon(p, x + 4, y + 3, 24);
+      title(describe(p), x + 32, y + 9, 138, 10, WHITE);
+      if (used) art("check", x + 176, y + 6, 18, 18);
+      else if (!ready) art("lock", x + 176, y + 6, 17, 17);
+      else
+        button(
+            x + 171,
+            y + 4,
+            27,
+            23,
+            "+",
+            GOLD,
+            () -> {
+              String cmd = "part " + c.track() + " " + c.level() + " " + index + " ";
+              if (p.kind().equals("choice")) {
+                ask(tr("choose"), cmd);
+                options = Arrays.asList(p.value().split(","));
+              } else send(cmd + "0");
+            });
+    }
+    if (ready) button(260, footer, 240, 26, tr("lotAll"), GOLD, () -> claim(c));
+    long elapsed = System.currentTimeMillis() - collectedAt;
+    if (elapsed < 900) art("check", 105, footer + 2 - (int) (elapsed / 60), 22, 22);
+    else if (System.currentTimeMillis() < noticeUntil)
+      title(notice, 99, footer + 6, 155, 10, WHITE);
+    g.pose().popPose();
+  }
+
   private void claim(View.Cell c) {
     String cmd = "claim " + c.track() + " " + c.level() + " ";
-    var choice = c.prizes().stream().filter(p -> p.kind().equals("choice")).findFirst();
+    var choice =
+        c.prizes().stream()
+            .filter(
+                p -> p.kind().equals("choice") && (c.mask() & (1 << c.prizes().indexOf(p))) == 0)
+            .findFirst();
     if (choice.isPresent()) {
       ask(tr("choose"), cmd);
       options = Arrays.asList(choice.get().value().split(","));
@@ -581,6 +681,8 @@ public final class PassScreen extends Screen {
   }
 
   private int rarity(Prize p) {
+    int voidId = VOID_ITEMS.indexOf(p.value().replace("starling:", "")) + 1;
+    if (voidId > 0) return com.dylan59991.starling.citadel.Citadel.rarity(voidId) - 1;
     int i = ITEMS.indexOf(p.value().replace("starling:", ""));
     return i < 0 ? 0 : v.rarities[i];
   }
@@ -652,6 +754,7 @@ public final class PassScreen extends Screen {
       if (ForgeRegistries.ITEMS.containsKey(location)) target = display(location.toString());
       else if (ForgeRegistries.ENTITY_TYPES.containsKey(location))
         target = ForgeRegistries.ENTITY_TYPES.getValue(location).getDescription().getString();
+      if (goal.action().equals("citadel")) target = tr("void." + goal.target());
       String text =
           tr(goal.action())
               + "  "
@@ -1045,6 +1148,8 @@ public final class PassScreen extends Screen {
               });
         }
       button(313, 186, 128, 24, tr("cancel"), PURPLE, () -> prompt = "");
+    } else if (detail != null) {
+      lot();
     } else if (!hint.isEmpty()) {
       int w = Math.min(396, font.width(hint) + 12),
           tx = Math.min(mx + 6, 599 - w),
@@ -1081,7 +1186,7 @@ public final class PassScreen extends Screen {
 
   @Override
   public boolean mouseScrolled(double x, double y, double delta) {
-    if (!prompt.isEmpty()) return true;
+    if (!prompt.isEmpty() || detail != null) return true;
     if (menu.equals("rewards")) page(delta > 0 ? -1 : 1);
     else if (menu.equals("tree")) zoom = Math.max(.6f, Math.min(2f, zoom + (float) delta * .1f));
     else scroll = Math.max(0, Math.min(limit, scroll + (delta > 0 ? -1 : 1)));
@@ -1099,6 +1204,10 @@ public final class PassScreen extends Screen {
 
   @Override
   public boolean keyPressed(int key, int scan, int mods) {
+    if (key == 256 && prompt.isEmpty() && detail != null) {
+      detail = null;
+      return true;
+    }
     if (key == 256 && !prompt.isEmpty()) {
       prompt = "";
       return true;

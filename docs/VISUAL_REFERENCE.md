@@ -53,3 +53,25 @@ Minecraft 1.20.1, Forge 47.4.0, monde solo de développement, compte Dev, langue
 | [Catalogue 1 280 × 854](screenshots/interfaces/starling-catalogue.png) | Après redimensionnement de la même fenêtre. Les icônes grandissent et les noms longs sont répartis sur deux lignes. |
 
 Les dessins du dragon, du roi, du chevalier, de la marque, des écussons et des objets sont recréés. Les caractères, les ornements, les proportions et les illustrations diffèrent des originaux. Les références du propriétaire restent la cible. Collections et Catalogue donnent accès à des systèmes existants. Des raccourcis remplacent certaines entrées de la maquette. Les montants, lots, statistiques et états correspondent aux données réelles disponibles. Les boutons d’import/export, de remise à zéro et de fin de saison ne figurent pas dans cet écran. La validation artistique du propriétaire demeure ouverte.
+
+## Citadelle du Néant — captures F2
+
+Images originales du client Forge 47.4.0 en français. Monde de développement, commandes d’opérateur et dégâts de test. Les illustrations du menu proviennent des planches du propriétaire. La vue en spectateur montre le terrain réellement généré. Les chiffres affichés décrivent le personnage de test. Les retouches finales des libellés de prix et des réponses tardives du réseau sont postérieures aux captures.
+
+| Fichier | Ce que montre la capture |
+|---|---|
+| [apercu](screenshots/void-citadel/apercu.png) | État du personnage de test après purification, 15 zones visitées et un secret. |
+| [vael](screenshots/void-citadel/vael.png) | Les douze rencontres et le dialogue de Vael’Thor à la porte. |
+| [collection](screenshots/void-citadel/collection.png) | Les 50 entrées du catalogue, avec distinction des découvertes. |
+| [tours](screenshots/void-citadel/tours.png) | Vol en spectateur à l’est de l’observatoire. La distance de rendu limite la vue. |
+| [lot](screenshots/void-citadel/lot.png) | Après redémarrage, la poussière stellaire reste cochée au niveau 25. |
+| [crypte](screenshots/void-citadel/crypte.png) | Coffre renforcé et colonne de la Crypte du premier roi. |
+| [zareth](screenshots/void-citadel/zareth.png) | Quêtes uniques et objectifs périodiques de Zareth. |
+| [orak](screenshots/void-citadel/orak.png) | Paliers de collection d’Orak. |
+| [aetherys](screenshots/void-citadel/aetherys.png) | Étude chez Aetherys. |
+| [arene](screenshots/void-citadel/arene.png) | Départ de vague de Kael’Zor. |
+| [morvanna](screenshots/void-citadel/morvanna.png) | Service de Morvanna. |
+| [tharok](screenshots/void-citadel/tharok.png) | Premier essai avant enrichissement du bâtiment. Phase 2 de Tharok après dégâts de test. |
+| [enchantements](screenshots/void-citadel/enchantements.png) | Capture du client par Screenshot.grab sur écran virtuel, après correction. Les trois services de Morvanna sont visibles. Le 100 % correspond au personnage du test automatisé, après préparation des conditions de découverte. |
+
+Les douze premières images ont été prises par F2. La treizième emploie la fonction de capture de Minecraft dans le client instrumenté. La vue morvanna est conservée pour comparaison avec enchantements.

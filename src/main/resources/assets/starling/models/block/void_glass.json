@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "starling:block/void/b21",
+    "bottom": "starling:block/void/b21",
+    "top": "starling:block/void/b21_top"
+  },
+  "render_type": "minecraft:translucent"
+}

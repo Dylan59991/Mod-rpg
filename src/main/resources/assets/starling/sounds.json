@@ -1,0 +1,26 @@
+{
+  "void_ambient": {
+    "sounds": [
+      {
+        "name": "starling:void_ambient",
+        "stream": true
+      }
+    ]
+  },
+  "void_battle": {
+    "sounds": [
+      {
+        "name": "starling:void_battle",
+        "stream": true
+      }
+    ]
+  },
+  "void_chime": {
+    "sounds": [
+      {
+        "name": "starling:void_chime",
+        "stream": false
+      }
+    ]
+  }
+}

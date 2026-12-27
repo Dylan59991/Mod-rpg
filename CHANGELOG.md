@@ -24,3 +24,12 @@
 - Nouvelle présentation des parcours, états des cases, achats et tableau de bord administrateur.
 - Catalogue interactif de 50 objets avec accès aux collections. Nouvelle iconographie, textures d’inventaire et faces des huit blocs, cadres, illustrations et police bitmap.
 - Libellés français et anglais. Aucun changement de registre, de sauvegarde ou de protocole réseau.
+
+## Citadelle du Néant — version de développement
+
+- Nouvelle dimension et forteresse à l’origine du monde, avec 15 zones et 25 salles secrètes. Export NBT par module et manifeste de placement.
+- Ajout des registres, modèles, ressources et traductions pour 52 blocs, 50 objets, 12 PNJ, 18 adversaires et deux enchantements de Morvanna.
+- Ajout de l’écran Citadelle, du HUD, des voyages, services, quêtes, combats, récompenses personnelles, classements, événements et commandes. Registre de progression indépendant par UUID.
+- Intégration de 15 missions au BattlePass et récupération des récompenses par emplacement, avec conservation des clés de lots historiques. Détail des lots, filtres et compteur.
+- Correction pendant les essais de la propriété d’axe héritée d’un tronc, des barres de boss persistantes, de la découverte à la livraison, de la réouverture tardive des écrans et de la mise à niveau de Solidité.
+- [Guide](CITADELLE_DU_NEANT.md), [tests et limites](TEST_REPORT.md), [captures F2](docs/VISUAL_REFERENCE.md#citadelle-du-néant--captures-f2). La validation multijoueur et l’équilibrage restent ouverts.

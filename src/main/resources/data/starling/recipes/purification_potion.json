@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    " G "
+  ],
+  "key": {
+    "C": {
+      "item": "starling:abyssal_crystal"
+    },
+    "G": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "item": "starling:purification_potion",
+    "count": 1
+  }
+}

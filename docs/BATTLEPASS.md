@@ -73,3 +73,7 @@ Pour reproduire la vérification, lancer `./gradlew build test`, `./gradlew runC
 - Les petites icônes sous le menu donnent accès à l’arbre, aux saisons, à l’actualisation et, avec les droits nécessaires, à l’administration.
 - Administration propose une recherche et un accès aux commandes. Sélectionner le joueur puis compléter son nom par une espace et une valeur. Une action rapide présélectionne la commande. Valider avec le bouton correspondant et relire la confirmation. Le bouton de duplication mène à la saisie du nouvel identifiant de saison. Le rechargement et la pause demandent confirmation.
 - Les opérations comptent les entrées d’historique de la saison. Les lignes des joueurs affichent le solde en StarTokens. Le serveur ne fournit ni leur Pass individuel ni la progression moyenne de la maquette. La liste transmise reste limitée à cent comptes.
+
+## Extension Citadelle du Néant
+
+La bibliothèque compte désormais 1 515 missions. Voir [la distribution par niveau, les lots, les choix et la compatibilité des clés de récupération](../BATTLEPASS_UPDATE.md). Cette extension ajoute 50 objets distincts du premier catalogue BattlePass. Les missions de la Citadelle prennent place dans les tirages existants. La courbe fixe et les quotas par défaut sont conservés.

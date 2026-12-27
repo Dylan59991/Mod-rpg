@@ -9,6 +9,15 @@ public final class Rules {
   public static final Gson JSON = new Gson();
   public static final List<String> ITEMS =
       List.copyOf(resource("items", new TypeToken<List<String>>() {}));
+  public static final List<String> VOID_ITEMS =
+      List.copyOf(resource("citadel/items", new TypeToken<List<String>>() {}));
+  // One-based Citadel catalogue numbers. Keep the existing reward in the first position.
+  private static final int[][] VOID_TRACKS = {
+    {30, 31, 32, 33, 34, 35, 44, 45, 46, 47, 36, 37, 38, 40, 41, 11, 12, 13, 14, 39},
+    {25, 26, 27, 28, 29, 1, 2, 3, 4, 5, 8, 10, 15, 16, 19, 20},
+    {6, 7, 9, 17, 18, 21, 22, 23, 24, 42},
+    {43, 48, 49, 50}
+  };
   public static final Map<String, List<String>> SETS =
       resource("collections", new TypeToken<Map<String, List<String>>>() {});
 
@@ -16,7 +25,8 @@ public final class Rules {
     try (var reader =
         new InputStreamReader(
             Objects.requireNonNull(
-                Rules.class.getResourceAsStream("/battlepass/" + name + ".json")),
+                Rules.class.getResourceAsStream(
+                    (name.equals("citadel/items") ? "/" : "/battlepass/") + name + ".json")),
             java.nio.charset.StandardCharsets.UTF_8)) {
       return JSON.fromJson(reader, type.getType());
     } catch (IOException e) {
@@ -291,7 +301,7 @@ public final class Rules {
                   && Integer.parseInt(pair[1]) > 0
                   && Integer.parseInt(pair[1]) <= cap()
                   && !list.isEmpty()
-                  && list.size() <= 8,
+                  && list.size() <= 10,
               "rewards");
           list.forEach(Rules::checkPrize);
           expand(list);
@@ -315,6 +325,8 @@ public final class Rules {
                     "boost",
                     "title",
                     "cosmetic",
+                    "pet",
+                    "mount",
                     "key",
                     "unlock",
                     "choice")
@@ -359,7 +371,7 @@ public final class Rules {
         require(EXTENSIONS.containsKey(p.value) && p.amount == 1, "bundle");
         result.addAll(EXTENSIONS.get(p.value));
       } else result.add(p);
-    require(result.size() <= 8, "bundle size");
+    require(result.size() <= 10, "bundle size");
     return result;
   }
 
@@ -387,6 +399,19 @@ public final class Rules {
     if (level % 25 == 0)
       prizes.add(
           new Prize("choice", "starling:legendary_battlepass_chest,starling:master_plus", 1));
+    if (level <= 100 && level % 5 == 0) {
+      int[] ids = VOID_TRACKS[track.ordinal()];
+      int pos = level / 5 - 1 - (20 - ids.length);
+      prizes.add(item(VOID_ITEMS.get(pos < 0 ? 29 + track.ordinal() : ids[pos] - 1)));
+      int count =
+          switch (level) {
+            case 75 -> 6;
+            case 100 -> 9;
+            default -> prizes.size();
+          };
+      while (prizes.size() < count)
+        prizes.add(item(VOID_ITEMS.get(29 + (prizes.size() + track.ordinal()) % 6)));
+    }
     return prizes;
   }
 }

@@ -31,3 +31,7 @@ Le client seul connaît `PassArt`. Il résout les fragments PNG par nom, conserv
 `PassScreen` place les composants dans un espace logique de 600 × 338. La hauteur du catalogue monte à 400 selon le rapport d’écran. Le rendu et les zones de clic utilisent la même transformation. Les cases consomment les `View.Cell`, les coches du catalogue utilisent `View.found` et les prix utilisent la projection serveur. Les huit cubes disposent d’un dessin de catalogue et de faces séparées pour les modèles en jeu. Le rendu des récompenses vanilla passe par le moteur Minecraft.
 
 Le tableau de bord utilise les champs agrégés de `View`. Les commandes passent toujours par `Packets` et le serveur conserve ses validations. La pause demande la modification du champ existant `paused`. Le catalogue réutilise la liste ordonnée de `Rules.ITEMS` et renvoie à la page correspondante de la collection intégrale. Aucune modification du protocole, du stockage, des registres ou des mécaniques de gain.
+
+## Citadelle et récupération individuelle
+
+Consulter [l’architecture détaillée](../VOID_CITADEL_ARCHITECTURE.md) et [le protocole de lots](../BATTLEPASS_UPDATE.md). Le nouveau package citadel s’abonne aux bus Forge. Le générateur et les entités résident dans ce module. Le serveur stocke la progression dans un SavedData séparé. BattleData demeure responsable des gains de saison et du courrier. Le service de livraison avertit Adventure à réception d’un objet. L’écran client dépend de PassArt. Les clés des catalogues et les indices de récompense sont persistants.

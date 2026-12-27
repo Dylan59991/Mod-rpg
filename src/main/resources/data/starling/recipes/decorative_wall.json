@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OOO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "starling:void_brick"
+    }
+  },
+  "result": {
+    "item": "starling:decorative_wall",
+    "count": 4
+  }
+}

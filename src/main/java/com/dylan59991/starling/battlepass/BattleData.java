@@ -28,7 +28,7 @@ public final class BattleData extends SavedData {
     return !r.paused && r.start <= n && n < r.end();
   }
 
-  static BattleData get(ServerPlayer sp) {
+  public static BattleData get(ServerPlayer sp) {
     return get(sp.getServer());
   }
 
@@ -44,7 +44,7 @@ public final class BattleData extends SavedData {
     setDirty();
   }
 
-  Account account(ServerPlayer p) {
+  public Account account(ServerPlayer p) {
     return accounts.computeIfAbsent(
         p.getUUID(),
         k -> {
@@ -133,7 +133,7 @@ public final class BattleData extends SavedData {
     }
   }
 
-  void reload(MinecraftServer server) {
+  public void reload(MinecraftServer server) {
     Path file = path(server);
     try {
       boolean exists = Files.exists(file);
@@ -149,7 +149,27 @@ public final class BattleData extends SavedData {
     return active().stream().filter(r -> r == rules || level >= r.minimumLevel).toList();
   }
 
-  void deliver(ServerPlayer sp) {
+  public void awardCitadel(ServerPlayer sp, int xp, int tokens) {
+    if (!Content.ENABLED.get()) return;
+    var a = account(sp);
+    if (active(rules) && xp > 0) a.progress(rules, now()).gain(rules, xp, now());
+    a.tokens += tokens;
+    setDirty();
+  }
+
+  public String inspect(ServerPlayer sp) {
+    var a = account(sp);
+    return rules.id
+        + " / "
+        + a.tokens
+        + " ST / "
+        + a.mail.size()
+        + " mail / "
+        + a.seasons.size()
+        + " seasons";
+  }
+
+  public void deliver(ServerPlayer sp) {
     var queue = account(sp).mail;
     while (!queue.isEmpty()) {
       var prize = queue.peek();
@@ -175,6 +195,7 @@ public final class BattleData extends SavedData {
         sp.getInventory().add(stack);
         int moved = requested - stack.getCount();
         if (moved == 0) break;
+        com.dylan59991.starling.citadel.Adventure.received(sp, item);
         if (Content.ITEMS.contains(item)) {
           var key = ForgeRegistries.ITEMS.getKey(item).getPath();
           var a = account(sp);

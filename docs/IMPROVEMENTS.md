@@ -99,3 +99,30 @@ Aucune proposition autorisée ou implémentée. Priorités indicatives, à réex
 | Visuel 3 | Position personnalisable des notifications | Éviter de couvrir les illustrations | Moyenne | Basse |
 | Visuel 4 | Soulignement du prix insuffisant | Expliquer le refus avant confirmation | Faible | Haute |
 | Visuel 5 | Repère de défilement dans la liste des joueurs | Rendre visibles les entrées hors cadre | Faible | Moyenne |
+
+## Série 5 — Citadelle du Néant
+
+[Étude détaillée](../SYSTEM_IMPROVEMENTS.md). Validation du propriétaire requise avant développement.
+
+| Nº | Proposition et intérêt | Difficulté | Priorité |
+|---|---|---|---|
+| 1 | Fonction • Ajouter des défis différents à chaque prestige — Varier les niveaux 101 à 350 | Moyenne | Moyenne |
+| 2 | Fonction • Gérer plusieurs groupes indépendants — Composer une récompense utile | Moyenne | Haute |
+| 3 | Fonction • Permettre deux suites alternatives après une étape — S’adapter au style du joueur | Haute | Moyenne |
+| 4 | Fonction • Faire progresser la maîtrise par famille — Récompenser la pratique | Moyenne | Moyenne |
+| 5 | Fonction • Éveiller une relique par défi sans ajouter de slot — Diversifier les bonus | Moyenne | Moyenne |
+| 6 | Technique • Valider une empreinte de pile avant paiement — Éviter une modification de la mauvaise pile | Faible | Haute |
+| 7 | Technique • Indexer les couples admis à la lecture des recettes — Étendre les recettes sans recherche répétée | Moyenne | Moyenne |
+| 8 | Technique • Agréger entrées et sorties par jour sans analyser les historiques à chaque requête — Mesurer les sources d’inflation | Moyenne | Haute |
+| 9 | Technique • Entretenir un top dix invalidé lors des changements — Réduire le travail par ouverture | Moyenne | Haute |
+| 10 | Technique • Indexer les objets par identité et limiter les vérifications de secours — Réduire les comparaisons par joueur | Faible | Moyenne |
+| 11 | Extension • Convertir des doubles sans effacer les découvertes — Valoriser les doublons | Moyenne | Moyenne |
+| 12 | Extension • Ajouter des paliers de deux et trois pièces — Encourager les tenues mixtes | Moyenne | Moyenne |
+| 13 | Extension • Porter une gemme liée à un équipement identifié — Personnaliser les armes | Haute | Moyenne |
+| 14 | Extension • Pondérer les trouvailles selon les découvertes manquantes — Limiter les séries de doublons | Moyenne | Haute |
+| 15 | Extension • Choisir une spécialité évolutive avec une compétence active — Donner un rôle tactique | Haute | Moyenne |
+| 16 | Ergonomie • Afficher le prochain palier directement sur les cases manquantes — Préparer le prochain échange | Faible | Haute |
+| 17 | Ergonomie • Relier chaque fiche aux créatures observées — Retrouver un adversaire | Moyenne | Moyenne |
+| 18 | Ergonomie • Mémoriser les trois dernières destinations autorisées — Réduire les manipulations | Faible | Moyenne |
+| 19 | Ergonomie • Montrer l’échéance et le calcul de la remise — Comprendre les changements de prix | Faible | Haute |
+| 20 | Ergonomie • Permettre l’ancrage et une échelle locale — Éviter le chevauchement avec les barres de boss | Faible | Haute |

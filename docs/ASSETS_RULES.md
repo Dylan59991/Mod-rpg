@@ -16,3 +16,7 @@ Le propriétaire a autorisé la reprise des interfaces et textures, icônes incl
 - Les miniatures dans `assets/starling/textures/gui/pass/catalog/` font 128 × 128 et portent les identifiants du catalogue. Vérifier les deux représentations lors de toute retouche autorisée.
 - Les panneaux, bordures et pictogrammes sont des PNG individuels dans `textures/gui/pass/`. Le fichier `font/court.json` décrit les glyphes de `textures/font/court.png`. Conserver les accents et contrôler les langues française et anglaise.
 - L’autorisation ne couvre aucun changement de gameplay. Les armures portées conservent leurs couches antérieures.
+
+## Références de la Citadelle
+
+Conserver la direction des six planches du propriétaire, forteresse, vue d’ensemble, dialogue, inventaire, personnages et matériaux. Les illustrations découpées de ces références sont des ressources graphiques. Les textes, états, boutons et valeurs sont produits par le jeu. Les captures F2 seules attestent du rendu du client. Ne pas confondre l’illustration d’accueil avec une photographie du terrain. Les indices i1 à i50, b1 à b52 et r1 à r30 servent à relier le catalogue aux textures. Préserver les canaux alpha et les métadonnées des textures animées. Les trois sons Ogg du module sont des créations originales.

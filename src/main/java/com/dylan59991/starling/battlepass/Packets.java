@@ -116,6 +116,14 @@ public final class Packets {
       switch (a[0]) {
         case "open", "admin" -> {}
         case "buy" -> account.buy(r, Track.valueOf(a[3]), Integer.parseInt(a[4]), now);
+        case "part" ->
+            account.claimOne(
+                r,
+                Track.valueOf(a[3]),
+                Integer.parseInt(a[4]),
+                Integer.parseInt(a[5]),
+                Integer.parseInt(a[6]),
+                now);
         case "claim" ->
             account.claim(
                 r, Track.valueOf(a[3]), Integer.parseInt(a[4]), Integer.parseInt(a[5]), now);
@@ -270,7 +278,13 @@ public final class Packets {
       if (t == Track.SECRET && !p.secret) continue;
       if (p.owns(r, t)) v.owned.add(t.name());
       for (int i = v.page + 1; i <= Math.min(v.page + 6, r.cap()); i++)
-        v.cells.add(new View.Cell(t.name(), i, p.history.containsKey(t + ":" + i), r.prizes(t, i)));
+        v.cells.add(
+            new View.Cell(
+                t.name(),
+                i,
+                p.history.containsKey(t + ":" + i),
+                Account.mask(p, t, i),
+                r.prizes(t, i)));
     }
     account.seasons.forEach(
         (key, s) ->

@@ -78,7 +78,7 @@ public final class Gameplay {
     }
   }
 
-  static void signal(Player player, String action, String target, int count) {
+  public static void signal(Player player, String action, String target, int count) {
     if (!(player instanceof ServerPlayer sp) || !Content.ENABLED.get() || count <= 0) return;
     var d = BattleData.get(sp);
     var account = d.account(sp);

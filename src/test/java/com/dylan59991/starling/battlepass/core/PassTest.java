@@ -65,10 +65,10 @@ public final class PassTest {
     denied(() -> a.claim(r, Track.PREMIUM, 25, 2, NOW));
     assert a.mail.isEmpty() && a.tokens == 500;
     a.claim(r, Track.PREMIUM, 25, 1, NOW);
-    assert a.mail.size() == 2;
+    assert a.mail.size() == 3;
     var loaded = JSON.fromJson(JSON.toJson(a), Account.class);
     denied(() -> loaded.claim(r, Track.PREMIUM, 25, 1, NOW));
-    assert loaded.mail.size() == 2 && loaded.tokens == 515;
+    assert loaded.mail.size() == 3 && loaded.tokens == 515;
     loaded.all(r, NOW);
     long balance = loaded.tokens;
     loaded.all(r, NOW);
@@ -111,7 +111,7 @@ public final class PassTest {
     a1.rotate(r, "a", NOW, false);
     a2.rotate(r, "b", NOW, false);
     assert JSON.toJson(a1.slots).equals(JSON.toJson(a2.slots));
-    assert Missions.LIBRARY.size() == 1500;
+    assert Missions.LIBRARY.size() == 1515;
     Set<List<Missions.Goal>> unique = new HashSet<>();
     for (var t : Missions.LIBRARY.values()) {
       assert unique.add(t.goals()) : t.id();
@@ -122,7 +122,7 @@ public final class PassTest {
         assert a.signal(r, goal.action(), goal.target(), goal.count(), NOW);
       assert s.done();
     }
-    assert p.missions == 1500;
+    assert p.missions == 1515;
   }
 
   static void safety() {
@@ -131,12 +131,51 @@ public final class PassTest {
     for (var track : Track.values())
       for (int i = 1; i <= r.cap(); i++) seen.add(r.prizes(track, i).get(0).value());
     assert seen.size() == 50;
+    Set<String> voidItems = new HashSet<>();
+    for (Track t : Track.values()) {
+      for (int level = 1; level <= 100; level++) {
+        var prizes = r.prizes(t, level);
+        assert prizes.size() <= 10;
+        if (level % 25 == 0) assert prizes.size() == new int[] {0, 4, 5, 6, 9}[level / 25];
+        for (var prize : prizes)
+          if (prize.kind().equals("item") && VOID_ITEMS.contains(prize.value().substring(9)))
+            voidItems.add(prize.value().substring(9));
+      }
+    }
+    assert voidItems.size() == 50 && voidItems.containsAll(VOID_ITEMS);
+    Account partial = new Account();
+    var state = partial.progress(r, NOW);
+    state.gain(r, 100000, NOW);
+    state.history.put("FREE:5", NOW - 1);
+    denied(() -> partial.claimOne(r, Track.FREE, 5, 2, 0, NOW));
+    denied(() -> partial.claimOne(r, Track.FREE, 10, -1, 0, NOW));
+    denied(() -> partial.claimOne(r, Track.FREE, 10, 4, 0, NOW));
+    denied(() -> partial.claimOne(r, Track.PREMIUM, 10, 0, 0, NOW));
+    partial.claimOne(r, Track.FREE, 10, 3, 0, NOW);
+    assert partial.mail.size() == 1;
+    var reload = JSON.fromJson(JSON.toJson(partial), Account.class);
+    denied(() -> reload.claimOne(r, Track.FREE, 10, 3, 0, NOW));
+    reload.claim(r, Track.FREE, 10, 0, NOW);
+    assert reload.mail.size() == 2 && reload.tokens == 10;
+    denied(() -> reload.claimOne(r, Track.FREE, 10, 0, 0, NOW));
+    denied(() -> reload.claim(r, Track.FREE, 10, 0, NOW));
+    reload.mail.addAll(Collections.nCopies(8190, item("seasonal_ingot")));
+    denied(() -> reload.claimOne(r, Track.FREE, 11, 0, 0, NOW));
+    assert Account.mask(reload.progress(r, NOW), Track.FREE, 11) == 0;
+    reload.mail.clear();
+    reload.claimOne(r, Track.FREE, 11, 0, 0, NOW);
+    reload.claimOne(r, Track.FREE, 11, 1, 0, NOW);
+    assert reload.progress(r, NOW).history.containsKey("FREE:11");
+    reload.claimOne(r, Track.FREE, 25, 2, 0, NOW);
+    reload.all(r, NOW);
+    assert reload.progress(r, NOW).history.containsKey("FREE:25");
+    denied(() -> reload.claimOne(r, Track.FREE, 25, 2, 1, NOW));
     var a = new Account();
     var p = a.progress(r, NOW);
     p.gain(r, 10000000, NOW);
     a.all(r, NOW);
     var first = a.mail.size();
-    assert first == 672;
+    assert first == 704 : first;
     var b = JSON.fromJson(JSON.toJson(a), Account.class);
     b.all(r, NOW);
     assert b.mail.size() == first;

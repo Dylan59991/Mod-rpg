@@ -1,0 +1,7 @@
+{
+  "type":"minecraft:the_end",
+  "generator":{
+    "type":"starlingrpg:void_citadel",
+    "biome_source":{"type":"minecraft:fixed","biome":"minecraft:the_void"}
+  }
+}

@@ -21,3 +21,7 @@ Le propriétaire a autorisé la correction de Gameplay.java pour accéder au reg
 ## Refonte graphique approuvée du BattlePass
 
 Le propriétaire a demandé une reproduction aussi fidèle que possible des trois références, avec création des icônes. L’accord porte sur les écrans et leurs ressources graphiques. Les références du chat restent la cible artistique. L’identité exacte des illustrations et des polices avec les images d’origine n’est pas acquise. La présentation respecte les données reçues et les commandes disponibles. Les nombres et avantages fictifs des références ne doivent pas être recopiés.
+
+## Mise à jour Citadelle du Néant
+
+Le propriétaire a fourni six planches et demandé l’extension endgame ainsi que l’intégration des lots et des missions au BattlePass. L’accord porte sur les fichiers BattlePass énumérés dans la transmission. Le Mod ID reste starling. Le générateur et la dimension emploient les identifiants starlingrpg demandés. Une forteresse partagée, des secrets répartis autour du centre et un registre de progression séparé sont les choix techniques de cette livraison. La fidélité visuelle, le temps de parcours et la validation en groupe restent à confirmer. Consulter le [guide](../CITADELLE_DU_NEANT.md) et le [rapport](../TEST_REPORT.md).

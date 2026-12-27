@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "side": "starling:block/void/b4",
+    "bottom": "starling:block/void/b4",
+    "top": "starling:block/void/b4_top"
+  }
+}

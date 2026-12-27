@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "FIF",
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "starling:void_fragment"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "starling:void_ingot",
+    "count": 1
+  }
+}

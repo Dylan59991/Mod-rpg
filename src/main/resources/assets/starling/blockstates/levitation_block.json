@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "starling:block/levitation_block"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "O  ",
+    "OO ",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "starling:void_brick"
+    }
+  },
+  "result": {
+    "item": "starling:void_stairs",
+    "count": 4
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "starling:block/void_slab"
+    },
+    "type=double": {
+      "model": "starling:block/void_brick"
+    },
+    "type=top": {
+      "model": "starling:block/void_slab_top"
+    }
+  }
+}

@@ -10,14 +10,14 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 
 /** Independent pieces of the BattlePass skin, in the screen's virtual coordinates. */
-final class PassArt {
+public final class PassArt {
   private static final Style COURT =
       Style.EMPTY.withFont(ResourceLocation.tryParse("starling:court"));
   private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
 
   private PassArt() {}
 
-  static void sprite(GuiGraphics g, String name, int x, int y, int w, int h) {
+  public static void sprite(GuiGraphics g, String name, int x, int y, int w, int h) {
     image(
         g,
         TEXTURES.computeIfAbsent(
@@ -28,7 +28,7 @@ final class PassArt {
         h);
   }
 
-  static void image(GuiGraphics g, ResourceLocation id, int x, int y, int w, int h) {
+  public static void image(GuiGraphics g, ResourceLocation id, int x, int y, int w, int h) {
     RenderSystem.enableBlend();
     RenderSystem.defaultBlendFunc();
     g.blit(id, x, y, w, h, 0, 0, 1, 1, 1, 1);
@@ -36,7 +36,7 @@ final class PassArt {
   }
 
   // The bitmap face has a 43 px em. Align the baseline, then constrain long translations.
-  static void text(
+  public static void text(
       GuiGraphics g,
       Font font,
       String value,

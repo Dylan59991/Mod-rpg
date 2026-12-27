@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "starling:block/void/b13",
+    "bottom": "starling:block/void/b13",
+    "top": "starling:block/void/b13_top"
+  }
+}

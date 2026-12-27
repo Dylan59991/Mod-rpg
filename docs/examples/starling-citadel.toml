@@ -1,0 +1,59 @@
+#Range: 2 ~ 3600
+corruptionSeconds = 30
+#Range: 1 ~ 120
+travelSeconds = 3
+#Range: 1 ~ 8
+participants = 8
+#Range: 1 ~ 64
+merchantCost = 3
+#Range: 0 ~ 100
+minimumExperienceLevel = 0
+#Range: 0 ~ 100
+extraLootPercent = 25
+#Range: 10 ~ 86400
+bossCooldownSeconds = 300
+#Range: 0.1 ~ 10.0
+damageScale = 1.0
+#Range: 0.1 ~ 10.0
+rewardScale = 1.0
+protect = true
+#Range: 20 ~ 500000
+health1 = 2500
+#Range: 20 ~ 500000
+health2 = 4000
+#Range: 20 ~ 500000
+health3 = 5500
+#Range: 20 ~ 500000
+health4 = 8000
+#Range: 20 ~ 500000
+health5 = 15000
+#Range: 20 ~ 500000
+health6 = 30000
+#Range: 20 ~ 500000
+health7 = 600
+#Range: 20 ~ 500000
+health8 = 750
+#Range: 20 ~ 500000
+health9 = 900
+#Range: 20 ~ 500000
+health10 = 1000
+#Range: 20 ~ 500000
+health11 = 1200
+#Range: 20 ~ 500000
+health12 = 1400
+#Range: 20 ~ 500000
+health13 = 1800
+#Range: 20 ~ 500000
+health14 = 2000
+#Range: 60 ~ 2592000
+eventSeconds1 = 1800
+#Range: 60 ~ 2592000
+eventSeconds2 = 7200
+#Range: 60 ~ 2592000
+eventSeconds3 = 21600
+#Range: 60 ~ 2592000
+eventSeconds4 = 43200
+#Range: 60 ~ 2592000
+eventSeconds5 = 86400
+#Range: 60 ~ 2592000
+eventSeconds6 = 604800

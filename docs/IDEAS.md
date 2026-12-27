@@ -99,3 +99,30 @@ Propositions non autorisées. Difficulté et priorité sont des estimations rela
 | 78 | Patrouille des rails | Remettre en état une liaison entre deux gares | Moyenne | Moyenne |
 | 79 | Bénédiction du dernier coup | Confier le coup final à un novice protégé par le groupe | Moyenne | Basse |
 | 80 | Concours de hérauts | Reconnaître des maisons par leurs armoiries | Faible | Moyenne |
+
+## Série 5 — Citadelle du Néant
+
+[Étude détaillée](../FUTURE_FEATURES.md). Validation du propriétaire requise avant développement.
+
+| Nº | Proposition et intérêt | Difficulté | Priorité |
+|---|---|---|---|
+| 81 | Guildes de bâtisseurs, gérer les rôles et financer des chantiers collectifs | Haute | Haute |
+| 82 | Guerres de relais, protéger des convois entre tours en horaires consentis | Haute | Basse |
+| 83 | Demeure de collectionneur, exposer des copies liées aux découvertes | Moyenne | Haute |
+| 84 | Royaumes sous charte, voter les accès et construire des routes communes | Haute | Basse |
+| 85 | Labyrinthe à embranchements infinis, conserver une branche de secours | Haute | Moyenne |
+| 86 | Raids de brèche, coordonner trois groupes pour interrompre une invocation | Haute | Moyenne |
+| 87 | Tour des contraintes, gravir des étages avec un handicap choisi | Moyenne | Haute |
+| 88 | Dimensions élémentaires jumelées, équilibrer chaleur et gel entre deux mondes | Haute | Basse |
+| 89 | Classes interchangeables au bivouac, préparer une spécialité pour le groupe | Haute | Haute |
+| 90 | Talents de coopération, ouvrir des compétences selon les rôles voisins | Haute | Moyenne |
+| 91 | Métiers sous commande, forger ou distiller pour des clients PNJ | Moyenne | Haute |
+| 92 | Compagnons recrutables, choisir un rôle de soutien avant une expédition | Haute | Moyenne |
+| 93 | Montures de franchissement, apprendre à passer les gouffres autorisés | Haute | Basse |
+| 94 | Archipel dérivant, naviguer entre îles qui changent au fil des marées | Haute | Basse |
+| 95 | Ventes sous séquestre, mettre un objet en dépôt jusqu’à échéance | Haute | Moyenne |
+| 96 | Chasse aux spécimens, identifier la bonne cible grâce aux traces | Moyenne | Haute |
+| 97 | Factions du trône, arbitrer entre deux maisons aux faveurs incompatibles | Moyenne | Moyenne |
+| 98 | Expéditions de reconnaissance, confier une route à un compagnon hors ligne | Moyenne | Basse |
+| 99 | Procès du roi, réunir des témoignages et choisir une fin | Moyenne | Haute |
+| 100 | Saisons du monde, faire varier des régions sans effacer les constructions | Haute | Basse |
