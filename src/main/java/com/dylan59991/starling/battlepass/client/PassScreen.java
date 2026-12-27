@@ -21,19 +21,11 @@ public final class PassScreen extends Screen {
       PURPLE = 0xffe393ff,
       DARK = 0xff15111f,
       GREEN = 0xff93ef86;
-  private static final String[] MENU = {
-    "rewards",
-    "missions",
-    "shop",
-    "prestige",
-    "sets",
-    "tree",
-    "ranking",
-    "archive",
-    "events",
-    "admin",
-    "config"
-  };
+  private static final String[] SHIELD = {"silver", "crown", "legend", "token"};
+  private static final String[] SLOT = {"slot", "paid", "rare", "rare"};
+  private static final int[] TRACK_COLOR = {0xffe6e5f7, GOLD, PURPLE, 0xff54e7dd};
+  private static final String[] STAT_ICONS = {"swords", "gift", "star", "chart"};
+  private int canvasHeight = 338;
 
   private record Hit(int x, int y, int w, int h, Runnable fn) {
     boolean contains(double a, double b) {
@@ -43,6 +35,7 @@ public final class PassScreen extends Screen {
 
   private final List<Hit> hits = new ArrayList<>();
   private View v;
+  private ResourceLocation seasonTexture;
   private GuiGraphics g;
   private int collectionPage;
   private int mx, my, scroll, limit, filter = -1, panX, panY;
@@ -55,7 +48,7 @@ public final class PassScreen extends Screen {
       notice = "",
       pending = "";
   private boolean focus, dropdown;
-  private long opened = System.currentTimeMillis(), closing, lastSync;
+  private long opened = System.currentTimeMillis(), closing, lastSync, noticeUntil;
   private List<String> options = List.of();
 
   private PassScreen(View view) {
@@ -71,10 +64,12 @@ public final class PassScreen extends Screen {
 
   private void update(View view) {
     v = view;
+    seasonTexture = ResourceLocation.tryParse(view.texture);
     lastSync = System.currentTimeMillis();
     if (view.adminOpen) select("admin");
-    if (!view.message.isEmpty()) notice = view.message;
-    if (!v.admin && (menu.equals("admin") || menu.equals("config"))) select("rewards");
+    if (!view.message.isEmpty()) notifyPlayer(view.message);
+    if (!v.admin && Set.of("admin", "config", "players", "commands").contains(menu))
+      select("rewards");
   }
 
   @Override
@@ -107,6 +102,11 @@ public final class PassScreen extends Screen {
     Packets.request("open " + v.season + " " + Math.max(0, Math.min(v.cap - 1, v.page + delta)));
   }
 
+  private void notifyPlayer(String message) {
+    notice = message;
+    noticeUntil = System.currentTimeMillis() + 4500;
+  }
+
   private void ask(String msg, String action) {
     prompt = msg;
     pending = action;
@@ -115,12 +115,9 @@ public final class PassScreen extends Screen {
 
   private void label(String text, int x, int y, int max, int color) {
     if (text.isEmpty()) return;
-    float s = Math.min(1f, (float) max / Math.max(1, font.width(text)));
-    g.pose().pushPose();
-    g.pose().translate(x, y + (1 - s) * 4, 0);
-    g.pose().scale(s, s, 1);
-    g.drawString(font, text, 0, 0, color);
-    g.pose().popPose();
+    if (text.chars().anyMatch(c -> "✓↻−▪".indexOf(c) >= 0)) {
+      g.drawString(font, font.plainSubstrByWidth(text, max), x, y, color);
+    } else title(text, x, y - 1, max, 10, color);
   }
 
   private void panel(int x, int y, int w, int h, int border, int fill) {
@@ -138,23 +135,22 @@ public final class PassScreen extends Screen {
     if (fn != null) hits.add(hit);
     int glow =
         over && fn != null ? (int) (22 + 10 * Math.sin(System.currentTimeMillis() / 140.0)) : 0;
-    panel(
+    art(
+        fn == null ? "card" : color == GOLD ? "gold" : color == PURPLE ? "violet" : "action",
         x,
         y,
         w,
-        h,
-        fn == null ? 0xff554658 : over ? WHITE : color,
-        fn == null
-            ? 0xff16141d
-            : color == PURPLE
-                ? 0xff431750 + glow * 0x010101
-                : color == GOLD ? 0xff573411 + glow * 0x010101 : 0xff231e32 + glow * 0x010101);
-    label(
-        text,
-        x + Math.max(4, (w - font.width(text)) / 2),
-        y + (h - 8) / 2,
-        w - 8,
-        fn == null ? 0xffa098ae : WHITE);
+        h);
+    if (glow > 0) g.fill(x + 2, y + 2, x + w - 2, y + h - 2, (glow << 24) | 0xffffff);
+    if (text.equals("✓")) art("check", x + w / 2 - 6, y + h / 2 - 6, 12, 12);
+    else
+      center(
+          text.replace('−', '-'),
+          x + 5,
+          y + (h - 10) / 2,
+          w - 10,
+          10,
+          fn == null ? 0xffc5bacc : WHITE);
     return over;
   }
 
@@ -168,123 +164,420 @@ public final class PassScreen extends Screen {
     if (mx >= x && mx < x + 16 && my >= y && my < y + 16) hint = stack.getHoverName().getString();
   }
 
-  private void drawHeader() {
-    g.fill(0, 0, 600, 338, 0xff0d0a15);
-    g.blit(new ResourceLocation(v.texture), 0, 0, 600, 116, 0, 0, 2172, 724, 2172, 724);
-    g.fillGradient(0, 0, 600, 116, 0x11000000, 0xff100c18);
-    panel(214, 4, 172, 40, GOLD, 0xe0120c1a);
-    g.pose().pushPose();
-    g.pose().scale(2, 2, 1);
-    label("STARLING", 125, 5, 60, GOLD);
-    g.pose().popPose();
-    label(
-        menu.equals("admin") || menu.equals("config") ? tr("admin") : "B A T T L E P A S S",
-        249,
-        31,
-        104,
-        PURPLE);
-    panel(6, 23, 172, 48, GOLD, 0xdd110f18);
-    label(v.name, 14, 31, 156, GOLD);
-    label(
-        v.active
-            ? tr("left") + " " + Math.max(0, (v.end - v.now + 86399) / 86400) + " " + tr("days")
-            : tr("closed"),
-        14,
-        50,
-        154,
-        WHITE);
-    panel(184, 46, 46, 29, GOLD, DARK);
-    label(tr("level"), 188, 49, 38, GOLD);
-    label("" + v.level, 199, 61, 24, WHITE);
-    panel(231, 52, 198, 16, GOLD, DARK);
-    progress += ((v.goal == 0 ? 1f : (float) v.xp / v.goal) - progress) * .15f;
-    g.fillGradient(
-        234, 55, 234 + Math.round(192 * Math.min(1, progress)), 65, 0xfff16cfe, 0xff7c1bd4);
-    label(v.goal == 0 ? "MAX" : v.xp + " / " + v.goal + " XP", 275, 56, 141, WHITE);
-    label("+" + v.bonus + "%  " + String.join("  ", v.boosts), 238, 70, 185, PURPLE);
-    panel(436, 49, 132, 22, GOLD, DARK);
-    item("starling:star_shard", 441, 52);
-    label("StarTokens  " + v.tokens, 462, 56, 101, WHITE);
-    button(573, 49, 21, 22, "×", WHITE, this::onClose);
-    int y = 84;
-    for (String key : MENU) {
-      if (!v.admin && (key.equals("admin") || key.equals("config"))) continue;
-      button(5, y, 97, 20, tr(key), menu.equals(key) ? GOLD : 0xff745636, () -> select(key));
-      y += 21;
+  private void art(String name, int x, int y, int w, int h) {
+    PassArt.sprite(g, name, x, y, w, h);
+  }
+
+  private void title(String value, int x, int y, int w, int size, int color) {
+    PassArt.text(g, font, value, x, y, w, size, color, false);
+  }
+
+  private void center(String value, int x, int y, int w, int size, int color) {
+    PassArt.text(g, font, value, x, y, w, size, color, true);
+  }
+
+  private boolean region(int x, int y, int w, int h, String tip, Runnable action) {
+    Hit hit = new Hit(x, y, w, h, action);
+    if (action != null) hits.add(hit);
+    boolean over = hit.contains(mx, my);
+    if (over) {
+      if (!tip.isEmpty()) hint = tip;
+      if (action != null) g.fill(x + 2, y + 2, x + w - 2, y + h - 2, 0x24ffdc97);
     }
-    button(5, 317, 97, 17, tr("mail") + " " + v.mail, PURPLE, () -> send("mail"));
-    panel(108, 83, 487, 232, 0xffb07a37, 0xf414101e);
-    label(
-        notice.equals("OK")
-            ? "✓  " + tr("ok")
-            : notice.isEmpty() ? "Starling   /   " + tr(menu) : tr("error") + " " + notice,
-        114,
-        322,
-        420,
-        notice.equals("OK") ? GREEN : WHITE);
-    button(547, 318, 47, 17, "↻", GOLD, () -> send("open"));
+    return over;
+  }
+
+  private void iconButton(String icon, int x, int y, int size, String tip, Runnable action) {
+    art("badge", x, y, size, size);
+    art(icon, x + 3, y + 3, size - 6, size - 6);
+    region(x, y, size, size, tip, action);
+    if (action == null) g.fill(x, y, x + size, y + size, 0x85080010);
+  }
+
+  private String days() {
+    return Math.max(0, (v.end - v.now + 86399) / 86400) + " " + tr("days");
+  }
+
+  private String seasonLabel() {
+    return v.seasons.indexOf(v.season) == 0 ? tr("season") : v.season;
+  }
+
+  private void navigation(String key, String icon, int y, boolean admin) {
+    int w = admin ? 103 : 96;
+    boolean active = menu.equals(key);
+    art(active ? (admin ? "selected_admin" : "selected") : "tab", 5, y, w, 23);
+    art(icon, 11, y + 3, 17, 17);
+    title(
+        tr(admin && key.equals("admin") ? "general" : key),
+        34,
+        y + 5,
+        w - 34,
+        11,
+        active ? 0xffffedb0 : WHITE);
+    region(5, y, w, 23, "", () -> select(key));
+  }
+
+  private void drawHeader() {
+    g.fill(0, 0, 600, canvasHeight, 0xff0e0a13);
+    if (menu.equals("catalog")) {
+      catalog();
+      return;
+    }
+    if (menu.equals("admin")) {
+      admin();
+      return;
+    }
+    PassArt.image(g, seasonTexture, 0, 0, 600, 99);
+    g.fillGradient(0, 53, 600, 101, 0x000e0a13, 0xff0e0a13);
+    art("black", 5, 20, 220, 61);
+    title(seasonLabel() + "  >", 39, 31, 134, 10, GOLD);
+    title(v.name, 37, 41, 143, 15, 0xffffda8b);
+    art("hourglass", 39, 57, 10, 10);
+    title(v.active ? tr("timeLeft") + " " + days() : tr("closed"), 52, 57, 120, 9, WHITE);
+    region(8, 24, 164, 50, tr("events"), () -> select("events"));
+    art("crest", 209, -2, 195, 62);
+    art("bar", 204, 65, 215, 18);
+    progress += ((v.goal == 0 ? 1f : (float) v.xp / v.goal) - progress) * .15f;
+    int filled = Math.round(194 * Math.min(1, progress));
+    if (filled > 0) art("progress", 220, 69, filled, 10);
+    center(v.goal == 0 ? "MAX" : v.xp + " / " + v.goal + " XP", 220, 69, 194, 9, WHITE);
+    if (v.bonus > 0 || !v.boosts.isEmpty())
+      center("+" + v.bonus + "%  " + String.join("  ", v.boosts), 220, 82, 196, 8, PURPLE);
+    art("level", 173, 50, 50, 46);
+    center(tr("level"), 184, 62, 28, 7, WHITE);
+    center("" + v.level, 183, 69, 30, 14, 0xffffdb87);
+    region(177, 53, 43, 40, tr("level") + " " + v.level, () -> page(v.level - 3 - v.page));
+    art("badge", 420, 64, 19, 18);
+    center("+", 420, 65, 19, 16, GOLD);
+    region(420, 64, 19, 18, tr("missions"), () -> select("missions"));
+    art("bar", 471, 61, 95, 22);
+    art("token", 477, 64, 16, 16);
+    title("StarTokens : " + v.tokens, 495, 67, 65, 9, WHITE);
+    region(471, 61, 95, 22, tr("shop"), () -> select("shop"));
+    art("badge", 571, 62, 18, 19);
+    center("×", 571, 64, 18, 14, GOLD);
+    region(571, 62, 18, 19, tr("close"), this::onClose);
+    art("sidebar", 0, 76, 106, 261);
+    navigation("rewards", "gift", 84, false);
+    navigation("missions", "scroll", 109, false);
+    navigation("sets", "swords", 134, false);
+    navigation("shop", "cart", 159, false);
+    navigation("prestige", "crown_icon", 184, false);
+    navigation("ranking", "trophy", 209, false);
+    navigation("archive", "book", 234, false);
+    navigation("catalog", "bag", 259, false);
+    iconButton("tree", 8, 288, 19, tr("tree"), () -> select("tree"));
+    iconButton("calendar", 31, 288, 19, tr("events"), () -> select("events"));
+    iconButton("arrows", 54, 288, 19, tr("reload"), () -> send("open"));
+    if (v.admin) iconButton("gear", 77, 288, 19, tr("admin"), () -> select("admin"));
+    button(8, 311, 88, 18, tr("mail") + "  " + v.mail, PURPLE, () -> send("mail"));
+    if (!menu.equals("rewards")) art("frame", 107, 86, 491, 249);
   }
 
   private void rewards() {
-    button(116, 89, 29, 18, "<", GOLD, v.page > 0 ? () -> page(-6) : null);
-    button(150, 89, 29, 18, ">", GOLD, v.page + 6 < v.cap ? () -> page(6) : null);
-    for (int i = 1; i <= 6 && v.page + i <= v.cap; i++)
-      label("" + (v.page + i), 213 + 65 * (i - 1), 95, 40, v.level == v.page + i ? GOLD : WHITE);
-    int row = v.owned.contains("SECRET") ? 35 : 45;
+    button(112, 98, 59, 17, tr("collect"), GOLD, v.active ? () -> send("all") : null);
+    if (mx >= 112 && mx < 171 && my >= 98 && my < 115) hint = tr("all");
+    iconButton("left", 175, 97, 20, tr("previous"), v.page > 0 ? () -> page(-6) : null);
+    iconButton("right", 567, 97, 20, tr("next"), v.page + 6 < v.cap ? () -> page(6) : null);
+    g.fill(201, 106, 562, 109, 0xff70462c);
+    g.fill(201, 106, 562, 107, GOLD);
+    int row = v.owned.contains("SECRET") ? 30 : 40;
+    for (int col = 0; col < 6 && v.page + col < v.cap; col++) {
+      int level = v.page + col + 1, x = 230 + 61 * col;
+      boolean current = level == v.level;
+      art(current ? "bright" : "badge", x - 14, 99, 28, 16);
+      center("" + level, x - 12, 101, 24, 11, current ? 0xffffdf91 : WHITE);
+    }
     for (var c : v.cells) {
-      int col = c.level() - 1 - v.page,
-          index = Track.valueOf(c.track()).ordinal(),
-          x = 192 + 65 * col,
-          y = 111 + row * index;
-      int color = new int[] {0xffc7c7df, GOLD, PURPLE, 0xff54e7dd}[index];
+      int col = c.level() - 1 - v.page, index = Track.valueOf(c.track()).ordinal();
+      int x = 202 + 61 * col, y = 118 + row * index;
+      int tint = TRACK_COLOR[index];
       if (col == 0) {
-        panel(115, y, 73, row - 3, color, DARK);
-        label(tr(c.track()), 120, y + row / 2 - 5, 64, color);
+        g.fillGradient(112, y, 564, y + row - 1, 0x29000000 | (tint & 0xffffff), 0xff100c14);
+        g.fill(112, y, 564, y + 1, 0x55000000 | (tint & 0xffffff));
+        g.fill(199, y, 200, y + row, 0xff100a13);
+        int size = row - 7;
+        art(SHIELD[index], 130 - size / 2, y + 3, size, size);
+        title(tr("pass"), 146, y + row / 2 - 12, 51, 10, WHITE);
+        title(tr(c.track()), 146, y + row / 2 - 1, 51, 10, tint);
       }
+      boolean current = c.level() == v.level;
       boolean ready =
           v.active && v.owned.contains(c.track()) && v.level >= c.level() && !c.claimed();
-      var first = c.prizes().get(0);
-      String cmd = "claim " + c.track() + " " + c.level() + " ";
-      String description =
-          c.prizes().stream().map(this::describe).reduce((a, b) -> a + " • " + b).orElse("");
-      boolean hover =
-          button(
-              x,
-              y,
-              60,
-              row - 3,
-              "",
-              color,
-              ready
-                  ? () -> {
-                    var choice =
-                        c.prizes().stream().filter(p -> p.kind().equals("choice")).findFirst();
-                    if (choice.isPresent()) {
-                      ask(tr("choose"), cmd);
-                      options = Arrays.asList(choice.get().value().split(","));
-                    } else send(cmd + "0");
-                  }
-                  : null);
-      item(
-          first.kind().equals("item") ? first.value() : "starling:star_shard",
-          x + 21,
-          y + row / 2 - 10);
-      label(
-          c.claimed() ? "✓" : ready ? "!" : "×",
-          x + 48,
-          y + 4,
-          10,
-          c.claimed() ? GREEN : ready ? GOLD : WHITE);
-      g.fill(x + 4, y + row - 6, x + 55, y + row - 5, 0xff000000 | v.colors[rarity(first)]);
-      if (hover) hint = description;
-      if (!ready && !c.claimed()) {
-        g.fill(x + 47, y + 7, x + 54, y + 13, 0xffa38c77);
-        g.fill(x + 49, y + 4, x + 52, y + 7, 0xffa38c77);
+      if (current) {
+        g.fill(x + 1, y, x + 56, y + row, 0x5ae58923);
+        g.fill(x + 1, y, x + 2, y + row, 0xffffd66b);
+        g.fill(x + 55, y, x + 56, y + row, 0xffffd66b);
       }
+      art(current ? "focus" : SLOT[index], x + 6, y + 3, 45, row - 6);
+      var first = c.prizes().get(0);
+      int size = row - 14;
+      prizeIcon(first, x + 28 - size / 2, y + 6, size);
+      g.pose().pushPose();
+      g.pose().translate(0, 0, 160);
+      title("×" + first.amount(), x + 30, y + row - 15, 13, 8, WHITE);
+      if (c.claimed()) art("check", x + 39, y + row - 16, 13, 13);
+      else if (!ready) art("lock", x + 40, y + 3, 10, 10);
+      g.fill(x + 14, y + row - 5, x + 40, y + row - 4, 0xff000000 | v.colors[rarity(first)]);
+      if (region(x + 3, y + 1, 51, row - 2, "", ready ? () -> claim(c) : null))
+        hint = c.prizes().stream().map(this::describe).reduce((a, b) -> a + " • " + b).orElse("");
+      g.pose().popPose();
     }
-    button(116, 253, 471, 20, tr("all"), GOLD, v.active ? () -> send("all") : null);
-    purchase(116, 278, "PREMIUM", v.premium, GOLD);
-    purchase(354, 278, "LEGENDARY", v.legendary, PURPLE);
+    promo(108, "PREMIUM", v.premium, false);
+    promo(347, "LEGENDARY", v.legendary, true);
+  }
+
+  private void prizeIcon(Prize prize, int x, int y, int size) {
+    if (prize.kind().equals("item")) {
+      String id = prize.value();
+      if (id.startsWith("starling:") && ITEMS.contains(id.substring(9))) {
+        art("catalog/" + id.substring(9), x, y, size, size);
+      } else {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(size / 16f, size / 16f, 1);
+        item(id, 0, 0);
+        g.pose().popPose();
+      }
+    } else
+      art(
+          switch (prize.kind()) {
+            case "key" -> "key";
+            case "tokens" -> "token";
+            case "boost" -> "bottle";
+            case "xp" -> "star";
+            default -> "gift";
+          },
+          x,
+          y,
+          size,
+          size);
+  }
+
+  private void claim(View.Cell c) {
+    String cmd = "claim " + c.track() + " " + c.level() + " ";
+    var choice = c.prizes().stream().filter(p -> p.kind().equals("choice")).findFirst();
+    if (choice.isPresent()) {
+      ask(tr("choose"), cmd);
+      options = Arrays.asList(choice.get().value().split(","));
+    } else send(cmd + "0");
+  }
+
+  private void promo(int x, String pass, int price, boolean legendary) {
+    boolean owned = v.owned.contains(pass);
+    int tint = legendary ? PURPLE : GOLD;
+    art(legendary ? "dragon" : "knight", x, 243, 243, 90);
+    g.fillGradient(x + 94, 248, x + 236, 327, 0xab120a19, 0xc80c0810);
+    String name = tr("pass") + " " + tr(pass);
+    title(name, x + 101, 248, 129, 13, tint);
+    String[] benefits = {
+      legendary ? tr(v.includes ? "withPremium" : "separate") : tr("additional"),
+      tr("retro"),
+      tr("levelsTo") + " " + v.cap,
+      price + " StarTokens"
+    };
+    for (int i = 0; i < benefits.length; i++) {
+      art("check", x + 101, 264 + 10 * i, 8, 8);
+      title(benefits[i], x + 112, 262 + 10 * i, 119, 9, WHITE);
+    }
+    art(legendary ? "violet" : "gold", x + 95, 301, 141, 30);
+    center(owned ? tr("owned") : tr("get") + " " + name, x + 106, 310, 119, 10, WHITE);
+    region(
+        x + 96,
+        304,
+        139,
+        23,
+        name + " • " + price + " ST",
+        owned || !v.active
+            ? null
+            : () -> ask(name + "   " + price + " ST ?", "buy " + pass + " " + price));
+  }
+
+  private void catalog() {
+    PassArt.image(g, seasonTexture, 0, 0, 600, 76);
+    art("crest", 216, -4, 168, 53);
+    art("black", 142, 39, 316, 32);
+    center(ITEMS.size() + " " + tr("exclusive"), 160, 46, 280, 15, 0xffffda85);
+    iconButton("left", 12, 12, 22, tr("rewards"), () -> select("rewards"));
+    iconButton("swords", 566, 12, 22, tr("sets"), () -> select("sets"));
+    int row = (canvasHeight - 73) / 5;
+    for (int i = 0; i < ITEMS.size(); i++) {
+      String id = ITEMS.get(i);
+      int x = 9 + 58 * (i % 10), y = 70 + row * (i / 10);
+      int size = Math.min(36, row - 26);
+      art("tile", x, y, 56, row - 1);
+      art("catalog/" + id, x + 28 - size / 2, y + 2, size, size);
+      String name = display("starling:" + id);
+      center((i < 9 ? "0" : "") + (i + 1), x + 2, y + row - 26, 52, 7, GOLD);
+      int split = name.indexOf(' ', name.length() / 2 - 2);
+      if (split < 0) split = name.lastIndexOf(' ');
+      if (split > 0 && name.length() > 13) {
+        center(name.substring(0, split), x + 3, y + row - 19, 50, 8, WHITE);
+        center(name.substring(split + 1), x + 3, y + row - 11, 50, 8, WHITE);
+      } else center(name, x + 3, y + row - 15, 50, 8, WHITE);
+      if (v.found.contains(id)) art("check", x + 44, y + 2, 9, 9);
+      if (region(
+          x,
+          y,
+          56,
+          row - 1,
+          "",
+          () -> {
+            select("sets");
+            collectionPage = ITEMS.indexOf(id) / 10;
+            scroll = Math.max(0, SETS.size() - 6);
+          }))
+        hint =
+            name
+                + " • "
+                + tr("rarity" + v.rarities[i])
+                + " • "
+                + tr(v.found.contains(id) ? "found" : "missing");
+    }
+  }
+
+  private void section(int x, int y, int w, int h, String icon, String heading) {
+    art("frame", x, y, w, h);
+    art(icon, x + 8, y + 3, 12, 12);
+    title(tr(heading), x + 23, y + 2, w - 36, 11, 0xffffd47b);
+    g.fill(x + 6, y + 16, x + w - 6, y + 17, 0x776b4730);
+  }
+
+  private void admin() {
+    art("king", 0, 0, 600, 71);
+    art("crest", 214, -6, 172, 54);
+    art("red", 187, 36, 226, 32);
+    art("gear", 222, 45, 13, 13);
+    title(tr("panel"), 239, 45, 151, 12, WHITE);
+    art("sidebar", 0, 70, 114, 266);
+    navigation("admin", "crown_icon", 83, true);
+    navigation("events", "calendar", 109, true);
+    navigation("missions", "scroll", 135, true);
+    navigation("rewards", "gift", 161, true);
+    navigation("players", "users", 187, true);
+    navigation("commands", "quill", 213, true);
+    navigation("catalog", "bag", 239, true);
+    navigation("config", "gear", 265, true);
+    button(10, 302, 94, 21, tr("return"), GOLD, () -> select("rewards"));
+
+    section(118, 71, 473, 51, "chart", "overview");
+    String[] captions = {"registered", "missionsDone", "season", "remaining"};
+    String[] icons = {"users", "chart", "star", "hourglass"};
+    String[] values = {
+      "" + v.participants, "" + v.completed, v.name, v.active ? days() : tr("closed")
+    };
+    for (int i = 0; i < 4; i++) {
+      int x = 126 + i * 115;
+      art("card", x, 88, 111, 28);
+      art(icons[i], x + 6, 94, 17, 17);
+      title(tr(captions[i]), x + 27, 90, 81, 8, WHITE);
+      title(values[i], x + 27, 99, 81, 12, i == 2 ? GOLD : WHITE);
+    }
+    section(118, 126, 230, 78, "gear", "quick");
+    String[] actions = {"xp", "level", "pass", "tokens"};
+    for (int i = 0; i < actions.length; i++) {
+      String action = actions[i];
+      int x = 127 + i % 2 * 108, y = 146 + i / 2 * 25;
+      art("action", x, y, 104, 21);
+      art(
+          switch (i) {
+            case 0 -> "star";
+            case 1 -> "chart";
+            case 2 -> "crown_icon";
+            default -> "token";
+          },
+          x + 6,
+          y + 4,
+          13,
+          13);
+      center(tr("grant_" + action), x + 21, y + 5, 77, 9, WHITE);
+      region(x, y, 104, 21, tr("syntax"), () -> openGrant(action));
+    }
+    section(352, 126, 239, 78, "calendar", "manage");
+    // Focus the thumbnail on the dragon on the right of the panoramic season art.
+    g.blit(seasonTexture, 360, 148, 65, 47, 1050, 0, 354, 256, 1536, 256);
+    title(seasonLabel(), 429, 150, 71, 10, WHITE);
+    title(v.name, 429, 163, 70, 9, GOLD);
+    panel(429, 178, 65, 13, v.active ? GREEN : GOLD, 0xff142317);
+    center(tr(v.active ? "active" : "closed"), 430, 180, 63, 8, v.active ? GREEN : GOLD);
+    boolean paused = Boolean.parseBoolean(v.settings.get("paused"));
+    button(507, 145, 76, 15, tr("edit"), WHITE, () -> select("config"));
+    button(
+        507,
+        162,
+        76,
+        15,
+        tr("copy"),
+        WHITE,
+        () -> {
+          select("events");
+          focus = true;
+        });
+    button(
+        507,
+        179,
+        76,
+        15,
+        tr(paused ? "resume" : "pause"),
+        WHITE,
+        () -> ask(tr(paused ? "resume" : "pause") + " • " + v.name, "config paused " + !paused));
+
+    section(118, 207, 230, 97, "crown_icon", "players");
+    art("card", 126, 225, 214, 16);
+    title(
+        (query.isEmpty() && !focus ? tr("findPlayer") : query) + (focus ? "_" : ""),
+        132,
+        228,
+        199,
+        9,
+        WHITE);
+    region(126, 225, 214, 16, "", () -> focus = true);
+    int index = 0;
+    for (String player : v.players) {
+      if (!match(player)) continue;
+      int y = 243 + (index++ - scroll) * 18;
+      if (y < 243 || y > 280) continue;
+      String[] parts = player.split(" +", 2);
+      art("card", 126, y, 214, 17);
+      art("users", 130, y + 2, 13, 13);
+      title(parts[0], 148, y + 3, 104, 9, WHITE);
+      if (parts.length == 2) center(parts[1], 254, y + 3, 77, 9, GOLD);
+      region(
+          126,
+          y,
+          214,
+          17,
+          tr("commands"),
+          () -> {
+            openGrant("");
+            query = parts[0] + " ";
+          });
+    }
+    limit = Math.max(0, index - 3);
+    section(352, 207, 239, 97, "chart", "stats");
+    String[] stats = {"missionsDone", "records", "earned", "levels"};
+    long[] totals = {v.completed, v.distributed, v.totalXp, v.cap};
+    for (int i = 0; i < stats.length; i++) {
+      int y = 226 + 18 * i;
+      art(STAT_ICONS[i], 362, y + 1, 13, 13);
+      title(tr(stats[i]), 379, y + 3, 133, 9, WHITE);
+      center("" + totals[i], 514, y + 2, 67, 10, GOLD);
+      if (i != 3) g.fill(361, y + 16, 582, y + 17, 0x77524142);
+    }
+    art("bar", 119, 308, 329, 22);
+    art(v.active ? "check" : "hourglass", 128, 312, 13, 13);
+    title(tr(v.active ? "active" : "closed") + "  •  " + v.name, 146, 314, 285, 10, WHITE);
+    art("red", 451, 306, 141, 27);
+    center(tr("reloadPass"), 456, 314, 131, 9, WHITE);
+    region(451, 307, 140, 26, "", () -> ask(tr("reload"), "reload"));
+  }
+
+  private void openGrant(String action) {
+    String player = query.trim();
+    select("commands");
+    editing = action;
+    if (v.players.stream().anyMatch(p -> p.startsWith(player + " "))) query = player + " ";
+    focus = true;
   }
 
   private int rarity(Prize p) {
@@ -297,11 +590,17 @@ public final class PassScreen extends Screen {
         + " × "
         + (p.kind().equals("item")
             ? tr("rarity" + rarity(p)) + " " + display(p.value())
-            : p.kind() + " " + p.value());
+            : switch (p.kind()) {
+              case "tokens" -> "StarTokens";
+              case "xp" -> "XP";
+              case "choice" -> tr("choose");
+              case "boost" -> "s • +" + p.value() + "% XP";
+              default -> p.kind() + " " + p.value();
+            });
   }
 
   private String display(String value) {
-    var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(value));
+    var item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(value));
     return item == null ? value : new ItemStack(item).getHoverName().getString();
   }
 
@@ -349,7 +648,7 @@ public final class PassScreen extends Screen {
       if (task == null || filter >= 0 && filter != s.period) continue;
       var goal = task.goals().get(Math.min(s.step, task.goals().size() - 1));
       String target = goal.target().replace('_', ' ');
-      var location = new ResourceLocation("minecraft", goal.target());
+      var location = ResourceLocation.tryParse("minecraft:" + goal.target());
       if (ForgeRegistries.ITEMS.containsKey(location)) target = display(location.toString());
       else if (ForgeRegistries.ENTITY_TYPES.containsKey(location))
         target = ForgeRegistries.ENTITY_TYPES.getValue(location).getDescription().getString();
@@ -435,7 +734,12 @@ public final class PassScreen extends Screen {
         int x = 235 + 21 * (k % 10);
         if (k >= 10) break;
         item("starling:" + id, x, y + 3);
-        if (!v.found.contains(id)) g.fill(x, y + 3, x + 16, y + 19, 0xbf100e19);
+        if (!v.found.contains(id)) {
+          g.pose().pushPose();
+          g.pose().translate(0, 0, 160);
+          g.fill(x, y + 3, x + 16, y + 19, 0xad100e19);
+          g.pose().popPose();
+        }
       }
       for (int mark : new int[] {50, 100})
         button(
@@ -567,7 +871,7 @@ public final class PassScreen extends Screen {
         button(505, 90, 81, 20, tr("reload"), PURPLE, () -> ask(tr("reload"), "reload"));
         v.settings.forEach((k, val) -> rows.add(k + "   " + val));
       }
-      case "admin" -> {
+      case "players", "commands" -> {
         field();
         start = 179;
         panel(118, 148, 466, 26, GOLD, DARK);
@@ -598,15 +902,15 @@ public final class PassScreen extends Screen {
               75,
               18,
               tr(action),
-              PURPLE,
+              editing.equals(action) ? GOLD : PURPLE,
               () -> {
                 var s = query.trim().split(" +");
                 if (s.length == 2)
                   ask(action + " " + query, "grant " + s[0] + " " + action + " " + s[1]);
-                else notice = tr("syntax");
+                else notifyPlayer(tr("syntax"));
               });
         }
-        rows.addAll(v.players);
+        v.players.stream().filter(p -> match(p) || query.contains(" ")).forEach(rows::add);
       }
     }
     int visible = (312 - start) / 24;
@@ -622,7 +926,7 @@ public final class PassScreen extends Screen {
                   query = v.settings.get(editing);
                   focus = true;
                 };
-            case "admin" ->
+            case "players", "commands" ->
                 () -> {
                   query = text.split(" ")[0] + " ";
                   focus = true;
@@ -661,15 +965,19 @@ public final class PassScreen extends Screen {
       send("open");
       lastSync = now;
     }
+    canvasHeight =
+        menu.equals("catalog")
+            ? Math.max(338, Math.min(400, Math.round(600f * height / width)))
+            : 338;
     scale =
-        Math.min(width / 600f, height / 338f)
+        Math.min(width / 600f, height / (float) canvasHeight)
             * (float)
                 (.92
                     + .08
                         * Math.min(
                             1, closing > 0 ? 1 - (now - closing) / 130.0 : (now - opened) / 180.0));
     ox = (width - 600 * scale) / 2;
-    oy = (height - 338 * scale) / 2;
+    oy = (height - canvasHeight * scale) / 2;
     mx = (int) ((x - ox) / scale);
     my = (int) ((y - oy) / scale);
     hits.clear();
@@ -683,14 +991,26 @@ public final class PassScreen extends Screen {
     drawHeader();
     switch (menu) {
       case "rewards" -> rewards();
+      case "catalog", "admin" -> {}
       case "missions" -> missions();
       case "sets" -> sets();
       case "tree" -> tree();
       default -> lists();
     }
     scroll = Math.min(scroll, Math.max(0, limit));
-    if (limit > 0) g.fill(590, 90 + 190 * scroll / limit, 593, 109 + 190 * scroll / limit, GOLD);
-    g.pose().translate(0, 0, 200);
+    if (limit > 0 && !menu.equals("admin"))
+      g.fill(590, 90 + 190 * scroll / limit, 593, 109 + 190 * scroll / limit, GOLD);
+    g.pose().translate(0, 0, 250);
+    if (now < noticeUntil && !notice.isEmpty() && prompt.isEmpty()) {
+      art("bar", 174, 1, 252, 19);
+      center(
+          notice.equals("OK") ? tr("ok") : tr("error") + " " + notice,
+          182,
+          5,
+          236,
+          10,
+          notice.equals("OK") ? GREEN : WHITE);
+    }
     if (!prompt.isEmpty()) {
       hits.clear();
       g.fill(0, 0, 600, 338, 0xbc080610);
@@ -781,6 +1101,10 @@ public final class PassScreen extends Screen {
   public boolean keyPressed(int key, int scan, int mods) {
     if (key == 256 && !prompt.isEmpty()) {
       prompt = "";
+      return true;
+    }
+    if (key == 256 && menu.equals("catalog")) {
+      select("rewards");
       return true;
     }
     if (focus && key == 259 && !query.isEmpty()) {

@@ -74,3 +74,28 @@ Aucune proposition autorisée ou implémentée. Priorités indicatives, à réex
 | Visuel 3 | État explicite de lieu inconnu | Préserver le mystère du Pass secret | Faible | Haute |
 | Visuel 4 | Code visuel par dimension | Distinguer les mondes | Faible | Moyenne |
 | Visuel 5 | Vue compacte du carnet | Améliorer la lisibilité à petite échelle | Moyenne | Moyenne |
+
+## Série 4 — interfaces du BattlePass, en attente d’accord
+
+| Groupe | Proposition | Intérêt | Difficulté | Priorité |
+|---|---|---|---|---|
+| Fonction 1 | Saut au premier lot disponible | Raccourcir les recherches après un achat | Faible | Haute |
+| Fonction 2 | Résumé avant récupération groupée | Anticiper la place nécessaire | Moyenne | Haute |
+| Fonction 3 | Comparaison avec la pièce équipée | Évaluer un gain avant de choisir | Moyenne | Moyenne |
+| Fonction 4 | Liens vers les niveaux d’obtention | Préparer une collection ciblée | Moyenne | Haute |
+| Fonction 5 | Aperçu des changements administratifs | Contrôler les anciennes et nouvelles valeurs ensemble | Moyenne | Haute |
+| Technique 1 | Regrouper les miniatures dans un atlas | Diminuer les changements de texture | Moyenne | Moyenne |
+| Technique 2 | Mesurer le temps de rendu par écran | Isoler les ralentissements sur petit GPU | Faible | Haute |
+| Technique 3 | Invalider les libellés à chaque changement de langue | Réutiliser les mesures de texte entre deux vues | Moyenne | Moyenne |
+| Technique 4 | Préparer les zones de clic au changement de page | Réduire les allocations par image | Moyenne | Moyenne |
+| Technique 5 | Vérifier les débordements sur une grille de résolutions | Détecter les régressions avant publication | Haute | Haute |
+| Extension 1 | Cabine d’essayage du Pass | Prévisualiser les trois armures en rotation | Haute | Moyenne |
+| Extension 2 | Planche d’insignes de prestige | Voir ses décorations par saison | Moyenne | Moyenne |
+| Extension 3 | Registre de prêts de démonstration | Suivre les essais temporaires en arène | Haute | Basse |
+| Extension 4 | Vue publique des trophées choisis | Partager ses exploits sans publier son solde | Haute | Basse |
+| Extension 5 | Éditeur de thèmes locaux | Permettre une personnalisation par serveur | Haute | Basse |
+| Visuel 1 | Mode de contraste renforcé | Faciliter la lecture des petites valeurs | Moyenne | Haute |
+| Visuel 2 | Loupe de miniature au survol | Distinguer les gravures des armes | Faible | Moyenne |
+| Visuel 3 | Position personnalisable des notifications | Éviter de couvrir les illustrations | Moyenne | Basse |
+| Visuel 4 | Soulignement du prix insuffisant | Expliquer le refus avant confirmation | Faible | Haute |
+| Visuel 5 | Repère de défilement dans la liste des joueurs | Rendre visibles les entrées hors cadre | Faible | Moyenne |

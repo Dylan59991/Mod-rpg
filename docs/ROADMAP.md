@@ -15,3 +15,7 @@ Code du moteur, du catalogue, des écrans et de l’intégration Forge en cours 
 ## Mise à jour après compilation
 
 Compilation, détection du village et essai solo de l’onglet et du BattlePass vérifiés. Les autres critères du [guide](BATTLEPASS.md), le serveur dédié et la validation visuelle exhaustive restent ouverts.
+
+## Interface illustrée — réalisation en cours de validation
+
+La présentation joueur, le panneau administrateur et le catalogue interactif ont été intégrés. Les nouvelles icônes et les illustrations restent à comparer avec les attentes du propriétaire. La validation multijoueur et les contrôles de toutes les langues et résolutions demeurent ouverts. Les fonctions absentes du serveur restent recensées dans le [guide](BATTLEPASS.md).

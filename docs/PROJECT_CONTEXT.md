@@ -17,3 +17,7 @@ Le propriétaire a autorisé le développement du BattlePass, des 50 objets et d
 ## Correction approuvée du registre
 
 Le propriétaire a autorisé la correction de Gameplay.java pour accéder au registre via le monde du joueur. Compilation Forge et essai solo réalisés, sans changement de version. Les résultats détaillés sont dans [la transmission](AI_HANDOVER.md).
+
+## Refonte graphique approuvée du BattlePass
+
+Le propriétaire a demandé une reproduction aussi fidèle que possible des trois références, avec création des icônes. L’accord porte sur les écrans et leurs ressources graphiques. Les références du chat restent la cible artistique. L’identité exacte des illustrations et des polices avec les images d’origine n’est pas acquise. La présentation respecte les données reçues et les commandes disponibles. Les nombres et avantages fictifs des références ne doivent pas être recopiés.

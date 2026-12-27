@@ -65,3 +65,11 @@ Les autres types sont xp (vanilla), boost (value est le pourcentage, amount la d
 Avec Java 17 et le JAR Gson 2.10 déjà distribué par Gradle, exécuter `GSON_JAR=/chemin/gson-2.10.jar tools/check-battlepass.sh` puis `python3 tools/check-battlepass-assets.py`. Le premier lance explicitement les assertions de PassTest, indépendamment de la découverte de tests Gradle. Le second contrôle le catalogue, les clés, les fichiers de modèles et de butin et les dimensions PNG.
 
 Pour reproduire la vérification, lancer `./gradlew build test`, `./gradlew runClient` et le serveur dédié après acceptation de l’EULA par le propriétaire. Tester les deux onglets créatifs, les langues, les échelles, deux clients avec différents droits et les commandes ci-dessus. Comparer les soldes et les objets avant et après sauvegarde. Capturer F2 dans docs/screenshots/interfaces/ uniquement après vérification réelle.
+
+## Navigation après refonte graphique
+
+- Dans Récompenses, cliquer sur l’écusson de niveau pour recentrer le parcours, sur le nom de la saison pour choisir une saison, sur le signe plus pour ouvrir Missions et sur le solde pour consulter la boutique. « Tout prendre » exclut les choix. Les flèches changent de page de six niveaux. Les offres affichent leur prix avant la confirmation.
+- Catalogue ouvre les 50 vignettes numérotées. Survoler pour lire nom, rareté et état de découverte. Cliquer sur un objet pour ouvrir sa page de la collection intégrale. La flèche de gauche revient aux récompenses, les épées ouvrent les collections.
+- Les petites icônes sous le menu donnent accès à l’arbre, aux saisons, à l’actualisation et, avec les droits nécessaires, à l’administration.
+- Administration propose une recherche et un accès aux commandes. Sélectionner le joueur puis compléter son nom par une espace et une valeur. Une action rapide présélectionne la commande. Valider avec le bouton correspondant et relire la confirmation. Le bouton de duplication mène à la saisie du nouvel identifiant de saison. Le rechargement et la pause demandent confirmation.
+- Les opérations comptent les entrées d’historique de la saison. Les lignes des joueurs affichent le solde en StarTokens. Le serveur ne fournit ni leur Pass individuel ni la progression moyenne de la maquette. La liste transmise reste limitée à cent comptes.

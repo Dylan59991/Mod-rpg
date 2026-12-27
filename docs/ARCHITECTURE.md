@@ -23,3 +23,11 @@ Aucun registre d’objet ou de bloc, événement par tick, import client, paquet
 ### Registre des structures en 1.20.1
 
 Gameplay utilise le ServerLevel du joueur pour le registre des structures et le gestionnaire qui les dénombre lors du changement de chunk. ServerPlayer n’expose pas directement registryAccess() sur cette version.
+
+## Rendu du BattlePass après refonte
+
+Le client seul connaît `PassArt`. Il résout les fragments PNG par nom, conserve les identifiants de texture et compose le texte à partir de la police bitmap `starling:court`. Les dessins de glyphes sont issus de Liberation Serif Bold. La [licence SIL OFL 1.1](../src/main/resources/assets/starling/font/court-license.txt) accompagne le sous-ensemble bitmap dans le JAR. Aucune police système à installer côté joueur. Les traductions et les valeurs du serveur restent distinctes des illustrations.
+
+`PassScreen` place les composants dans un espace logique de 600 × 338. La hauteur du catalogue monte à 400 selon le rapport d’écran. Le rendu et les zones de clic utilisent la même transformation. Les cases consomment les `View.Cell`, les coches du catalogue utilisent `View.found` et les prix utilisent la projection serveur. Les huit cubes disposent d’un dessin de catalogue et de faces séparées pour les modèles en jeu. Le rendu des récompenses vanilla passe par le moteur Minecraft.
+
+Le tableau de bord utilise les champs agrégés de `View`. Les commandes passent toujours par `Packets` et le serveur conserve ses validations. La pause demande la modification du champ existant `paused`. Le catalogue réutilise la liste ordonnée de `Rules.ITEMS` et renvoie à la page correspondante de la collection intégrale. Aucune modification du protocole, du stockage, des registres ou des mécaniques de gain.

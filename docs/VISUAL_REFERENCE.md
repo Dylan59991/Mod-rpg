@@ -39,3 +39,17 @@ Captures F2 réelles, sans retouche, Forge 47.4.0, Minecraft 1.20.1 en français
 - [Niveau 12 après récupération](screenshots/interfaces/battlepass-niveau-12.png) puis [après reconnexion](screenshots/interfaces/battlepass-reconnexion.png). Les cases 11 et 12 restent cochées et le solde reste de 120 StarTokens.
 
 L’affichage français conserve quelques identifiants techniques dans les missions. Le bonus total et le bonus individuel affichent tous deux +25 % pour le seul bonus actif. Pas de validation exhaustive des résolutions, des autres langues, des sons ou des armures portées.
+
+## Refonte illustrée — véritables captures F2
+
+Minecraft 1.20.1, Forge 47.4.0, monde solo de développement, compte Dev, langue française, échelle 2. Images PNG originales prises dans le jeu, sans retouche. Le tutoriel Minecraft a été masqué pour la séance. Comparer aux [récompenses précédentes](screenshots/interfaces/battlepass-niveau-12.png) et à [l’ancien panneau](screenshots/interfaces/battlepass-admin.png). Les anciennes captures restent des archives de leur version.
+
+| Vue | Observation |
+|---|---|
+| [Récompenses](screenshots/interfaces/starling-parcours.png) | Niveau 17 centré, 150 / 1 000 XP, 135 StarTokens. Les trois parcours publics et les deux offres sont visibles. |
+| [Page précédente](screenshots/interfaces/starling-reclamations.png) | Niveaux 9 à 14. Les coches vertes signalent les récompenses gratuites obtenues jusqu’au niveau 12. |
+| [Administration](screenshots/interfaces/starling-administration.png) | Actions rapides, saison, liste des joueurs et statistiques du monde de test. |
+| [Catalogue 1 280 × 720](screenshots/interfaces/starling-catalogue-16-9.png) | Les 50 entrées restent visibles en format large. |
+| [Catalogue 1 280 × 854](screenshots/interfaces/starling-catalogue.png) | Après redimensionnement de la même fenêtre. Les icônes grandissent et les noms longs sont répartis sur deux lignes. |
+
+Les dessins du dragon, du roi, du chevalier, de la marque, des écussons et des objets sont recréés. Les caractères, les ornements, les proportions et les illustrations diffèrent des originaux. Les références du propriétaire restent la cible. Collections et Catalogue donnent accès à des systèmes existants. Des raccourcis remplacent certaines entrées de la maquette. Les montants, lots, statistiques et états correspondent aux données réelles disponibles. Les boutons d’import/export, de remise à zéro et de fin de saison ne figurent pas dans cet écran. La validation artistique du propriétaire demeure ouverte.

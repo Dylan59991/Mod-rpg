@@ -18,3 +18,9 @@
 - Accès au registre via le monde serveur du joueur, compatible avec Forge 47.4.0 et Minecraft 1.20.1.
 - Première compilation réussie du JAR, détection d’un village en solo et vérification de la progression après reconnexion.
 - Ajout des captures F2 et actualisation de la transmission. Serveur dédié en attente de l’EULA.
+
+### Refonte des interfaces BattlePass
+
+- Nouvelle présentation des parcours, états des cases, achats et tableau de bord administrateur.
+- Catalogue interactif de 50 objets avec accès aux collections. Nouvelle iconographie, textures d’inventaire et faces des huit blocs, cadres, illustrations et police bitmap.
+- Libellés français et anglais. Aucun changement de registre, de sauvegarde ou de protocole réseau.

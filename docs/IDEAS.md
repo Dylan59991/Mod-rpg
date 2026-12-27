@@ -74,3 +74,28 @@ Propositions non autorisées. Difficulté et priorité sont des estimations rela
 | 58 | Expédition géologique | Collecter les variantes de roche locales | Faible | Moyenne |
 | 59 | Rituel du silence | Traverser une ruine sans vibration | Moyenne | Haute |
 | 60 | Archives des profondeurs | Déchiffrer des inscriptions sous-marines | Moyenne | Moyenne |
+
+## Série 4 — idées RPG à soumettre au propriétaire
+
+| Nº | Idée | Intérêt | Difficulté | Priorité |
+|---|---|---|---|---|
+| 61 | Maître héraldique | Composer un blason à partir des exploits d’équipe | Moyenne | Haute |
+| 62 | Escorte de dragonneaux | Protéger un vol migratoire des archers | Haute | Moyenne |
+| 63 | Loi de succession | Choisir le prochain intendant d’une place forte | Haute | Basse |
+| 64 | Armurerie de prêt | Essayer un équipement dans une arène fermée | Moyenne | Haute |
+| 65 | Contrat de désarmement | Capturer une cible vivante | Moyenne | Moyenne |
+| 66 | Marchand de rumeurs | Échanger des indices contre des pistes vérifiables | Moyenne | Haute |
+| 67 | Énigme du grand carillon | Coordonner des cloches éloignées pour ouvrir une porte | Moyenne | Moyenne |
+| 68 | Verrier du Nether | Transformer le sable des âmes en lentilles de repérage | Moyenne | Basse |
+| 69 | Bourse des récoltes | Récompenser les cultures peu représentées sur le serveur | Haute | Moyenne |
+| 70 | Arène des champions déchus | Étudier des styles de combat de saisons disparues | Haute | Haute |
+| 71 | Tribun des villages | Arbitrer des conflits de territoire entre PNJ | Haute | Basse |
+| 72 | Atelier du relieur | Réparer un grimoire en retrouvant ses chapitres | Moyenne | Moyenne |
+| 73 | Ronde des lanternes | Réactiver les lumières d’une cité avant la nuit | Faible | Haute |
+| 74 | Souffleur de braises | Entretenir un foyer qui sécurise temporairement un bivouac | Moyenne | Moyenne |
+| 75 | Expérience d’apesanteur | Atteindre des cibles pendant une chute ralentie | Faible | Moyenne |
+| 76 | Marches de l’horloger | Franchir une tour dont les plateformes tournent à heure fixe | Haute | Basse |
+| 77 | Cartel des apothicaires | Identifier un poison puis concocter son antidote | Moyenne | Haute |
+| 78 | Patrouille des rails | Remettre en état une liaison entre deux gares | Moyenne | Moyenne |
+| 79 | Bénédiction du dernier coup | Confier le coup final à un novice protégé par le groupe | Moyenne | Basse |
+| 80 | Concours de hérauts | Reconnaître des maisons par leurs armoiries | Faible | Moyenne |
